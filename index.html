@@ -112,6 +112,9 @@
   <!-- Minimal Centered Header + Theme Toggle -->
   <header class="sticky top-0 z-30 backdrop-blur border-b t-border" style="background-color: color-mix(in srgb, var(--bg) 90%, transparent);">
     <div class="max-w-4xl mx-auto px-4 py-3 relative flex items-center justify-center">
+      <button id="open-gacha-btn" type="button" class="absolute left-3 sm:left-4 px-3 py-1.5 rounded-full border t-surface text-[11px] font-display font-bold tracking-wider hover:opacity-80 transition-opacity">
+        GACHA
+      </button>
       <button id="nav-home-btn" class="font-display font-bold text-base sm:text-xl tracking-tight hover:opacity-75 transition-opacity">
         FOOD TOURNAMENT 256
       </button>
@@ -173,20 +176,19 @@
 
       <!-- Settings & Start Panel -->
       <div class="t-surface border rounded-2xl p-5 sm:p-7 space-y-6">
-        <!-- Format (Mixed vs Block) -->
+        <!-- Format (Normal vs Block & Crossover) -->
         <div class="space-y-2.5">
           <div class="flex items-baseline justify-between">
-            <h2 class="text-sm sm:text-base font-bold">1. トーナメント方式</h2>
-            <span class="text-xs t-muted">形式を選択</span>
+            <h2 class="text-xs font-display font-bold uppercase tracking-[0.18em] t-muted">FORMAT</h2>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button data-format="mixed" class="format-card text-left p-4 rounded-xl border-2 t-sub transition-all" style="border-color: var(--accent);">
-              <div class="font-bold text-sm sm:text-base">混合トーナメント（通常）</div>
-              <div class="text-xs t-muted mt-1">最初から全ジャンル入り乱れて戦う王道形式</div>
+            <button data-format="mixed" class="format-card text-center p-4 rounded-xl border-2 t-sub transition-all" style="border-color: var(--accent);">
+              <div class="font-display font-bold text-sm sm:text-base tracking-tight">NORMAL TOURNAMENT</div>
+              <div class="text-[11px] font-light t-muted mt-1">全ジャンル混合の王道勝ち抜き戦</div>
             </button>
-            <button data-format="block" class="format-card text-left p-4 rounded-xl border t-border transition-all">
-<div class="font-bold text-sm sm:text-base">ブロック予選 → 異種格闘技戦</div>
-              <div class="text-xs t-muted mt-1">各ジャンルのNo.1＆No.2を決めてからBEST 16で頂上決戦</div>
+            <button data-format="block" class="format-card text-center p-4 rounded-xl border t-border transition-all">
+              <div class="font-display font-bold text-sm sm:text-base tracking-tight">BLOCK &amp; CROSSOVER</div>
+              <div class="text-[11px] font-light t-muted mt-1">ジャンル別予選 → 異種格闘技BEST 16</div>
             </button>
           </div>
         </div>
@@ -194,8 +196,7 @@
         <!-- Scale -->
         <div class="space-y-2.5">
           <div class="flex items-baseline justify-between">
-            <h2 class="text-sm sm:text-base font-bold">2. トーナメント規模</h2>
-            <span class="text-xs t-muted">全8ジャンル均等選出</span>
+            <h2 class="text-xs font-display font-bold uppercase tracking-[0.18em] t-muted">SCALE</h2>
           </div>
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5" id="mode-grid">
             <button data-size="256" class="mode-card text-left p-4 rounded-xl border-2 t-sub transition-all" style="border-color: var(--accent);">
@@ -203,34 +204,44 @@
                 <span class="font-display font-bold text-xl">256</span>
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded t-accent-bg">FULL</span>
               </div>
-              <div class="text-xs font-bold">255試合</div>
-              <div class="text-[11px] t-muted mt-0.5">各32品・完全版</div>
+              <div class="mode-matches text-xs font-bold" data-size="256">255試合</div>
+              <div class="text-[11px] t-muted mt-0.5">約8分</div>
             </button>
             <button data-size="128" class="mode-card text-left p-4 rounded-xl border t-border transition-all">
               <div class="flex items-center justify-between mb-1">
                 <span class="font-display font-bold text-xl">128</span>
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded t-sub">HARD</span>
               </div>
-              <div class="text-xs font-bold">127試合</div>
-              <div class="text-[11px] t-muted mt-0.5">各16品・約4分</div>
+              <div class="mode-matches text-xs font-bold" data-size="128">127試合</div>
+              <div class="text-[11px] t-muted mt-0.5">約4分</div>
             </button>
             <button data-size="64" class="mode-card text-left p-4 rounded-xl border t-border transition-all">
               <div class="flex items-center justify-between mb-1">
                 <span class="font-display font-bold text-xl">64</span>
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded t-sub">STD</span>
               </div>
-              <div class="text-xs font-bold">63試合</div>
-              <div class="text-[11px] t-muted mt-0.5">各8品・約2分</div>
+              <div class="mode-matches text-xs font-bold" data-size="64">63試合</div>
+              <div class="text-[11px] t-muted mt-0.5">約2分</div>
             </button>
             <button data-size="32" class="mode-card text-left p-4 rounded-xl border t-border transition-all">
               <div class="flex items-center justify-between mb-1">
                 <span class="font-display font-bold text-xl">32</span>
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded t-sub">QUICK</span>
               </div>
-              <div class="text-xs font-bold">31試合</div>
-              <div class="text-[11px] t-muted mt-0.5">各4品・約1分</div>
+              <div class="mode-matches text-xs font-bold" data-size="32">31試合</div>
+              <div class="text-[11px] t-muted mt-0.5">約1分</div>
             </button>
           </div>
+          <button id="start-ultimate-btn" type="button" class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-dashed t-border t-sub text-left hover:opacity-85 transition-opacity">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-sm tracking-tight t-accent-text">ULTIMATE 24</span>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded t-accent-bg">TOP 8 SEED</span>
+              </div>
+              <div id="ultimate-status-text" class="text-[11px] t-muted mt-0.5">要32品履歴</div>
+            </div>
+            <span class="font-display text-xs font-bold t-accent-text shrink-0">開始 →</span>
+          </button>
         </div>
 
         <!-- Timer & Seed Row -->
@@ -238,8 +249,7 @@
           <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border t-border t-sub">
             <div>
               <div class="text-xs sm:text-sm font-bold">3.5秒カウントダウン</div>
-              <div class="text-[11px] t-muted">時間切れでベストバウト/泥仕合を選択</div>
-            </div>
+                          </div>
             <button id="timer-toggle-btn" class="px-4 py-2 rounded-lg t-accent-bg font-display font-bold text-xs tracking-wider transition-colors">
               ON
             </button>
@@ -247,8 +257,7 @@
           <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border t-border t-sub">
             <div>
               <div class="text-xs sm:text-sm font-bold">推しシード枠（最大4品）</div>
-              <div class="text-[11px] t-muted">必ず出場させたい一品を指定</div>
-            </div>
+                          </div>
             <button id="open-seed-modal-btn" class="px-4 py-2 rounded-lg border t-border t-surface font-bold text-xs sm:text-sm hover:opacity-80 transition-opacity">
               選ぶ (<span id="seed-count">0</span>/4)
             </button>
@@ -267,7 +276,7 @@
           <div>
             <h2 class="text-sm sm:text-base font-bold">履歴を見る</h2>
           </div>
-          <button id="open-ranking-home-btn" class="whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-lg border t-border text-xs font-bold t-accent-text hover:opacity-80">TOP 20</button>
+          <button id="open-ranking-home-btn" class="whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-lg t-accent-bg font-display text-xs font-bold tracking-wide shadow-sm transition-colors">TOP32 &amp; DATA</button>
         </div>
         <div id="history-list" class="space-y-2"></div>
       </div>
@@ -277,8 +286,7 @@
         <div class="flex items-center justify-between gap-2">
           <div>
             <h2 class="text-sm sm:text-base font-bold whitespace-nowrap">全16タイプ早見表</h2>
-            <p class="text-[11px] t-muted">診断結果で判定される16種類のグルメタイプ一覧</p>
-          </div>
+                      </div>
           <button id="toggle-archetype-index-btn" class="whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-lg border t-border text-xs font-bold t-accent-text hover:opacity-80">表示</button>
         </div>
         <div id="start-archetype-wrap" class="hidden pt-3 border-t t-border">
@@ -298,6 +306,7 @@
           <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 max-h-80 overflow-y-auto pr-1"></div>
         </div>
       </div>
+
     </section>
 
     <!-- ARENA VIEW -->
@@ -503,7 +512,7 @@
       <!-- Actions -->
       <div class="flex flex-col sm:flex-row gap-3">
         <button id="open-ranking-result-btn" class="flex-1 py-4 px-6 rounded-xl border-2 t-border t-surface font-bold text-sm sm:text-base t-accent-text hover:opacity-85 transition-opacity">
-          TOP 20ランキングを見る
+          TOP 32ランキングを見る
         </button>
         <button id="copy-result-btn" class="flex-1 py-4 px-6 rounded-xl t-accent-bg font-bold text-sm sm:text-base transition-colors">
           診断結果をテキストコピー
@@ -514,23 +523,55 @@
       </div>
     </section>
 
-    <!-- TOP 20 RANKING VIEW -->
+    <!-- TOP 32 RANKING VIEW -->
     <section id="view-ranking" class="hidden animate-fade space-y-6">
       <div class="rounded-2xl p-5 sm:p-8 text-white shadow-lg" style="background: var(--hero-gradient);">
         <div class="text-[10px] font-display uppercase tracking-[0.22em] opacity-80 mb-1">CUMULATIVE RANKING</div>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mb-1.5">TOP 20 RANKING</h2>
-        <p id="ranking-summary" class="text-xs sm:text-sm opacity-85">これまでの診断履歴から算出した、あなた専用の好きな食べ物ランキング</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mb-1">TOP 32 RANKING</h2>
+        <p id="ranking-summary" class="text-xs sm:text-sm opacity-85"></p>
       </div>
 
       <div class="t-surface border rounded-2xl p-4 sm:p-6 space-y-3">
-        <div class="border-b t-border pb-2.5 flex items-baseline justify-between">
-          <h3 class="text-sm sm:text-base font-bold">総合トップ20</h3>
-          <span class="text-[10px] font-display uppercase tracking-widest t-muted">POINTS / WIN RATE</span>
+        <div class="border-b t-border pb-2.5 flex items-baseline justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-bold whitespace-nowrap">TOP 32</h3>
+          <span class="text-[10px] font-display uppercase tracking-widest t-muted whitespace-nowrap">TAP FOR STATS</span>
         </div>
         <div id="ranking-list" class="space-y-2"></div>
-        <p class="text-[11px] t-muted pt-2 border-t t-border leading-relaxed">
-          算出ルール：1勝ごとに +1pt（BEST BOUT勝利はさらに +0.5pt）／準優勝 +3pt／優勝 +8pt
-        </p>
+      </div>
+
+      <!-- Past Archetypes TOP 3 -->
+      <div id="ranking-archetypes-wrap" class="hidden t-surface border rounded-2xl p-4 sm:p-6 space-y-3">
+        <div class="border-b t-border pb-2.5 flex items-baseline justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-bold whitespace-nowrap">過去の診断タイプ TOP 3</h3>
+          <span class="text-[10px] font-display uppercase tracking-widest t-muted whitespace-nowrap">ARCHETYPE LOG</span>
+        </div>
+        <div id="ranking-archetypes-top3" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <!-- Cumulative Analytics -->
+      <div id="ranking-analytics-wrap" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="t-surface border rounded-2xl p-5 sm:p-6">
+            <h3 class="text-sm font-bold mb-1">累計：味覚・スタイル6軸バランス</h3>
+            <p class="text-xs t-muted mb-4">これまでの全対戦ログから算出</p>
+            <div class="relative h-72">
+              <canvas id="cum-radar-chart"></canvas>
+            </div>
+          </div>
+          <div class="t-surface border rounded-2xl p-5 sm:p-6">
+            <h3 class="text-sm font-bold mb-1">累計：好きな味の方向性ランキング</h3>
+            <p class="text-xs t-muted mb-4">通算で好んで選ばれている風味の系統</p>
+            <div id="cum-flavor-dir-bars" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <div class="t-surface border rounded-2xl p-5 sm:p-6">
+          <h3 class="text-sm font-bold mb-1">累計：ジャンル別 勝率</h3>
+          <p class="text-xs t-muted mb-4">カテゴリごとの通算勝ち上がり率</p>
+          <div class="relative h-72">
+            <canvas id="cum-bar-chart"></canvas>
+          </div>
+        </div>
       </div>
 
       <div class="flex flex-col sm:flex-row gap-3">
@@ -562,6 +603,33 @@
         <button id="clear-seeds-btn" class="text-xs font-bold t-danger-text">選択をクリア</button>
         <button id="confirm-seeds-btn" class="px-6 py-2.5 rounded-xl t-accent-bg font-bold text-sm">決定</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Today's Meal Gacha Modal -->
+  <div id="gacha-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="t-surface border rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-sm sm:text-base">今日のご飯ガチャ</h3>
+                  </div>
+        <button id="close-gacha-btn" class="px-2.5 py-1 rounded-lg border t-border text-xs font-bold t-muted hover:opacity-80">閉じる</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button id="gacha-src-all" type="button" class="py-2 rounded-lg text-xs font-bold t-accent-bg">全256品から</button>
+        <button id="gacha-src-top" type="button" class="py-2 rounded-lg text-xs font-bold border t-border t-sub">上位TOP 32から</button>
+      </div>
+
+      <div class="rounded-2xl border-2 t-border t-sub p-5 text-center min-h-[128px] flex flex-col items-center justify-center">
+        <div id="gacha-cat" class="text-[10px] font-bold uppercase tracking-wider t-accent-text mb-1">READY</div>
+        <div id="gacha-name" class="text-2xl font-black tracking-tight mb-1.5">？？？</div>
+        <div id="gacha-desc" class="text-xs t-muted leading-snug">ボタンを押して今日のご飯を決めよう</div>
+      </div>
+
+      <button id="gacha-spin-btn" type="button" class="w-full py-3.5 rounded-xl t-accent-bg font-bold text-sm shadow-sm transition-colors">
+        ガチャを回す
+      </button>
     </div>
   </div>
 
@@ -918,6 +986,9 @@
       if (!views.result.classList.contains('hidden') && state && state._lastChampion) {
         renderResult(state._lastChampion, true);
       }
+      if (!views.ranking.classList.contains('hidden')) {
+        renderRankingView();
+      }
     }
 
     function showToast(msg) {
@@ -1063,6 +1134,13 @@
         const r = state.roundParticipantsCount === 2 ? 'FINAL' : `BEST ${state.roundParticipantsCount}`;
         return `${cat.name} / ${r}`;
       }
+      if (state.format === 'ultimate') {
+        if (state.phase === 'ult_playin') return 'ULTIMATE PLAY-IN';
+        if (state.phase === 'ult_qual') return 'ULTIMATE QUALIFIER';
+        if (state.roundParticipantsCount === 2) return 'ULTIMATE FINAL';
+        if (state.roundParticipantsCount === 4) return 'ULTIMATE SEMI-FINAL';
+        return `ULTIMATE BEST ${state.roundParticipantsCount}`;
+      }
       const prefix = state.format === 'block' ? 'ALL-STAR ' : '';
       if (state.roundParticipantsCount === 2) return `${prefix}FINAL`;
       if (state.roundParticipantsCount === 4) return `${prefix}SEMI-FINAL`;
@@ -1144,6 +1222,40 @@
         switchView('arena');
         showRoundTransition('TOURNAMENT START', `BEST ${allParticipants.length}`, `${allParticipants.length}品目による勝ち抜き戦スタート`, () => startCountdown());
       }
+    }
+
+    function startUltimateTournament() {
+      const { ranked } = computeTop30Ranking();
+      if (ranked.length < 32) {
+        showToast(`あと${32 - ranked.length}品分の履歴が貯まると解放されます`);
+        return;
+      }
+      const byId = (r) => FOODS.find(f => f.id === r.id);
+      const top8Seeds = ranked.slice(0, 8).map(byId).filter(Boolean);
+      const mid8 = ranked.slice(8, 16).map(byId).filter(Boolean);
+      const playin16 = shuffle(ranked.slice(16, 32).map(byId).filter(Boolean));
+
+      state = {
+        size: 32,
+        format: 'ultimate',
+        timerEnabled,
+        phase: 'ult_playin',
+        ultTop8: top8Seeds,
+        ultMid8: mid8,
+        totalMatches: 8 + 8 + 15,
+        completedMatches: 0,
+        roundParticipantsCount: 16,
+        currentMatches: buildPairs(playin16),
+        matchIndex: 0,
+        nextRoundPool: [],
+        history: [],
+        semifinalLosers: [],
+        runnerUp: null
+      };
+      saveState();
+      renderArena();
+      switchView('arena');
+      showRoundTransition('ULTIMATE 24', 'PLAY-IN', '17〜32位によるサバイバル1回戦（8試合）', () => startCountdown());
     }
 
     function saveState() {
@@ -1269,6 +1381,38 @@
             showRoundTransition('CROSS-GENRE STAGE', 'ALL-STAR BEST 16', '各ジャンルNo.1 & No.2 による異種格闘技戦が開幕！', () => startCountdown());
             return;
           }
+        }
+
+        // ULTIMATE 24 transitions: Play-In (17-32) -> Qualifier (vs 9-16) -> All-Star Best 16 (vs Top 8 Seeds)
+        if (state.format === 'ultimate' && state.phase === 'ult_playin') {
+          state.phase = 'ult_qual';
+          const qualPairs = [];
+          const winners = shuffle(state.nextRoundPool);
+          const mid8 = shuffle(state.ultMid8 || []);
+          for (let i = 0; i < 8; i++) qualPairs.push(mid8[i], winners[i]);
+          state.roundParticipantsCount = 16;
+          state.currentMatches = buildPairs(qualPairs);
+          state.matchIndex = 0;
+          state.nextRoundPool = [];
+          saveState();
+          renderArena();
+          showRoundTransition('ULTIMATE 24', 'QUALIFIER', '9〜16位が登場！勝利した8品がTOP 8シードと激突', () => startCountdown());
+          return;
+        }
+        if (state.format === 'ultimate' && state.phase === 'ult_qual') {
+          state.phase = 'allstar';
+          const best16Pairs = [];
+          const winners = shuffle(state.nextRoundPool);
+          const seeds = state.ultTop8 || [];
+          for (let i = 0; i < 8; i++) best16Pairs.push(seeds[i], winners[i]);
+          state.roundParticipantsCount = 16;
+          state.currentMatches = buildPairs(best16Pairs);
+          state.matchIndex = 0;
+          state.nextRoundPool = [];
+          saveState();
+          renderArena();
+          showRoundTransition('MAIN STAGE', 'ULTIMATE BEST 16', 'TOP 8シード参戦！真の頂上決戦が開幕', () => startCountdown());
+          return;
         }
 
         // Tournament complete?
@@ -1732,23 +1876,75 @@
       }
       paragraphs.push(p3);
 
-      // P4: Decision Speed + Specific Close Bouts / Meh + Regret Pick
-      let p4 = `選択スピードの面では平均${avgSec}秒（タイムアップ${timeoutCount}回）を記録しました。`;
-      if (instantNames.length > 0) {
-        p4 += `1.2秒以内の一瞬で即決された${instantNames.map(n => `「${n}」`).join('・')}などは、理屈抜きで身体が反応している“本能の推し”と言えます。`;
+      // P4: Decision Speed Wave & Close Bout Reflection
+      const earlyHist = hist.slice(0, half);
+      const lateHist = hist.slice(half);
+      const earlyAvg = earlyHist.length ? earlyHist.reduce((s, h) => s + (h.reactionMs || 1500), 0) / earlyHist.length / 1000 : 0;
+      const lateAvg = lateHist.length ? lateHist.reduce((s, h) => s + (h.reactionMs || 1500), 0) / lateHist.length / 1000 : 0;
+      let p4 = `判断スピードは全試合平均${avgSec}秒（タイムアップ${timeoutCount}回）`;
+      if (fastest && slowest) {
+        p4 += `で、最速は「${fastest.h.winner.name}」（${(fastest.ms / 1000).toFixed(2)}秒）、最も悩んだ一戦は「${slowest.h.winner.name} vs ${slowest.h.loser.name}」（${(slowest.ms / 1000).toFixed(2)}秒）でした。`;
+      } else {
+        p4 += 'でした。';
+      }
+      if (lateAvg - earlyAvg >= 0.25) {
+        p4 += `前半の平均が${earlyAvg.toFixed(2)}秒だったのに対し、後半は${lateAvg.toFixed(2)}秒まで慎重になっており、強豪同士がぶつかる終盤ほど本気の葛藤が表れています。`;
+      } else if (earlyAvg - lateAvg >= 0.25) {
+        p4 += `後半に向かって${earlyAvg.toFixed(2)}秒→${lateAvg.toFixed(2)}秒と決断が速くなっており、迷いが晴れて「自分の中の絶対的エース」がクリアに見えていた展開です。`;
+      }
+      if (instantNames.length) {
+        p4 += `特に1.2秒以下で即決した${instantNames.map(n => `「${n}」`).join('・')}あたりは、理屈抜きで体が求めている鉄板メニューと言えそうです。`;
       }
       if (closeBouts.length > 0) {
-        const b = closeBouts[closeBouts.length - 1];
-        p4 += `逆に「BEST BOUT（僅差）」に選ばれた「${b.winner.name} vs ${b.loser.name}」のカードは、今回のトーナメントで最も価値観がぶつかり合った名勝負でした。`;
+        const sample = closeBouts.slice(0, 2).map(b => `「${b.winner.name} vs ${b.loser.name}」`).join('・');
+        p4 += `また、${sample}が僅差の名勝負として記録されました。`;
       }
       if (mehPairs.length > 0) {
         const m = mehPairs[0];
-        p4 += `また「${m.winner.name} vs ${m.loser.name}」が泥仕合になった点からは、この系統同士の対決にはあまりテンションが上がらないという明確なラインが見て取れます。`;
-      }
-      if (bestEarlyLoser && bestEarlyLoserMatch) {
-        p4 += `ちなみに、全体の好み数値と非常に相性が良いにもかかわらず序盤で「${bestEarlyLoserMatch.winner.name}」に敗れた「${bestEarlyLoser.name}」は、組み合わせ次第ではもっと上位に食い込めていた隠れた有力候補です。`;
+        p4 += `一方、「${m.winner.name} vs ${m.loser.name}」をはじめ泥仕合（${mehPairs.length}回）に分類されたカードはどちらも決め手に欠けた様子で、次回以降の上位進出には少し壁がありそうです。`;
       }
       paragraphs.push(p4);
+
+      // P5: Giant-Killer / Early-Exit Contrast
+      const catRateMap = {};
+      catRanking.forEach(c => { catRateMap[c.id] = c.rate; });
+      const winCounts = {};
+      hist.forEach(h => { if (h.outcome !== 'meh') winCounts[h.winner.id] = (winCounts[h.winner.id] || 0) + 1; });
+      const giantKiller = Object.entries(winCounts)
+        .map(([id, wins]) => ({ f: FOODS.find(x => x.id === Number(id)), wins }))
+        .filter(x => x.f && x.f.id !== champion.id && (catRateMap[x.f.catId] ?? 100) <= 50 && x.wins >= 2)
+        .sort((a, b) => b.wins - a.wins || (catRateMap[a.f.catId] - catRateMap[b.f.catId]))[0];
+
+      if (giantKiller || bestEarlyLoserMatch) {
+        let p5 = '';
+        if (giantKiller) {
+          p5 += `今回のダークホースは「${giantKiller.f.name}」です。所属する「${giantKiller.f.catName}」全体の勝率が${catRateMap[giantKiller.f.catId]}%と苦戦する中、単独で${giantKiller.wins}勝を挙げて存在感を示しており、ジャンルそのものへの好みを超えた「指名買い枠」だと読み取れます。`;
+        }
+        if (bestEarlyLoserMatch) {
+          p5 += `反対に惜しかったのが「${bestEarlyLoserMatch.loser.name}」で、あなたの味覚スコアとは非常に近い位置にありながら、序盤で「${bestEarlyLoserMatch.winner.name}」と当たってしまい早期敗退となりました。別の組み合わせならベスト8以上を狙えるポテンシャルがあります。`;
+        }
+        paragraphs.push(p5);
+      }
+
+      // P6: Past History Comparison (if previous runs exist)
+      const prevRuns = loadHistory().filter(e => e.champion && (e.history || []).length > 0);
+      if (prevRuns.length >= 2) {
+        const prev = prevRuns[1];
+        const prevAvgMs = prev.history.reduce((s, h) => s + (h.reactionMs || 1500), 0) / prev.history.length;
+        const diffSec = ((Number(avgSec) * 1000 - prevAvgMs) / 1000);
+        let p6 = `前回の診断（優勝：「${prev.champion.name}」／${prev.archetypeTitle || ''}）と比べると、`;
+        if (Math.abs(diffSec) >= 0.15) {
+          p6 += `平均決断タイムは${Math.abs(diffSec).toFixed(2)}秒${diffSec < 0 ? '速くなっており、より直感的に押し切れた' : '長くなっており、今回はいつも以上にじっくり吟味した'}回でした。`;
+        } else {
+          p6 += `決断のテンポはほぼ変わらず安定して自分の基準を持てています。`;
+        }
+        if (prev.champion.id === champion.id) {
+          p6 += `しかも連覇を達成した「${champion.name}」は、もはや気分や対戦運に左右されない不動の殿堂入り候補です。`;
+        } else {
+          p6 += `王座が「${prev.champion.name}」から「${champion.name}」へ入れ替わった点からも、その日のコンディションや空腹度によって「一番刺さる一皿」がしっかり揺れ動いている様子がわかります。`;
+        }
+        paragraphs.push(p6);
+      }
 
       return paragraphs;
     }
@@ -1777,7 +1973,7 @@
       const hiddenGems = findHiddenGems(data.champion, data.runnerUp, axes, data.history);
 
       document.getElementById('result-meta-badge').textContent =
-        `${data.format === 'block' ? 'BLOCK QUALIFIER → ALL-STAR' : 'MIXED'} ${data.size} / CHAMPION`;
+        `${data.format === 'ultimate' ? 'ULTIMATE 24 + TOP 8 SEED' : (data.format === 'block' ? 'BLOCK & CROSSOVER' : 'NORMAL TOURNAMENT')} ${data.size} / CHAMPION`;
       document.getElementById('result-champ-name').textContent = data.champion.name;
       document.getElementById('result-champ-desc').textContent = `${data.champion.catName} — ${data.champion.desc}`;
       document.getElementById('result-archetype-code').textContent = archetype.code;
@@ -2040,9 +2236,14 @@
       });
     }
 
-    function computeTop20Ranking() {
+    let cumRadarChartInstance = null;
+    let cumBarChartInstance = null;
+
+    function computeTop30Ranking() {
       const historyList = loadHistory();
       const map = new Map();
+      const allMatches = [];
+
       const getOrCreate = (food) => {
         if (!map.has(food.id)) {
           map.set(food.id, {
@@ -2052,37 +2253,70 @@
             wins: 0,
             losses: 0,
             closeWins: 0,
+            mehWins: 0,
+            closeLosses: 0,
+            mehLosses: 0,
             champs: 0,
-            runnerUps: 0,
+            reactionSum: 0,
+            reactionCount: 0,
+            recentMatches: [],
             score: 0
           });
         }
         return map.get(food.id);
       };
 
-      historyList.forEach(entry => {
+      // historyList is newest-first; iterate oldest-first to compute cumulative stats, then reverse recentMatches
+      historyList.slice().reverse().forEach(entry => {
         if (entry.champion) {
-          const c = getOrCreate(entry.champion);
-          c.champs += 1;
-          c.score += 8;
-        }
-        if (entry.runnerUp) {
-          const r = getOrCreate(entry.runnerUp);
-          r.runnerUps += 1;
-          r.score += 3;
+          getOrCreate(entry.champion).champs += 1;
         }
         (entry.history || []).forEach(h => {
+          allMatches.push(h);
+          const ms = typeof h.reactionMs === 'number' ? h.reactionMs : null;
+
           if (h.winner) {
             const w = getOrCreate(h.winner);
-            if (h.outcome !== 'meh') {
-              w.wins += 1;
-              w.score += 1 + (h.outcome === 'close' ? 0.5 : 0);
-              if (h.outcome === 'close') w.closeWins += 1;
+            w.wins += 1;
+            if (h.outcome === 'close') {
+              w.score += 1.5;
+              w.closeWins += 1;
+            } else if (h.outcome === 'meh') {
+              w.score += 0.5;
+              w.mehWins += 1;
+            } else {
+              w.score += 1;
             }
+            if (ms !== null) { w.reactionSum += ms; w.reactionCount += 1; }
+            w.recentMatches.push({
+              date: entry.dateStr || '',
+              opp: h.loser ? h.loser.name : '-',
+              win: true,
+              outcome: h.outcome || 'normal',
+              sec: ms !== null ? (ms / 1000).toFixed(2) : null
+            });
           }
+
           if (h.loser) {
             const l = getOrCreate(h.loser);
             l.losses += 1;
+            if (h.outcome === 'meh') {
+              l.score -= 1.5;
+              l.mehLosses += 1;
+            } else if (h.outcome === 'close') {
+              l.score -= 1;
+              l.closeLosses += 1;
+            } else {
+              l.score -= 1;
+            }
+            if (ms !== null) { l.reactionSum += ms; l.reactionCount += 1; }
+            l.recentMatches.push({
+              date: entry.dateStr || '',
+              opp: h.winner ? h.winner.name : '-',
+              win: false,
+              outcome: h.outcome || 'normal',
+              sec: ms !== null ? (ms / 1000).toFixed(2) : null
+            });
           }
         });
       });
@@ -2090,59 +2324,231 @@
       const rows = [...map.values()].map(item => {
         const total = item.wins + item.losses;
         const winRate = total > 0 ? Math.round((item.wins / total) * 100) : 0;
-        return { ...item, total, winRate };
+        const avgSec = item.reactionCount > 0 ? (item.reactionSum / item.reactionCount / 1000).toFixed(2) : '-';
+        const recent = item.recentMatches.slice(-6).reverse();
+        const roundedScore = Math.round(item.score * 10) / 10;
+        return { ...item, score: roundedScore, total, winRate, avgSec, recent };
       });
 
       rows.sort((a, b) =>
         b.score - a.score ||
-        b.champs - a.champs ||
         b.winRate - a.winRate ||
-        b.wins - a.wins
+        b.wins - a.wins ||
+        b.closeWins - a.closeWins
       );
 
-      return { runCount: historyList.length, top20: rows.slice(0, 20) };
+      return { runCount: historyList.length, allMatches, ranked: rows, top30: rows.slice(0, 32) };
+    }
+
+    function updateUltimateButtonStatus() {
+      const { ranked } = computeTop30Ranking();
+      const statusEl = document.getElementById('ultimate-status-text');
+      const btn = document.getElementById('start-ultimate-btn');
+      if (!statusEl || !btn) return;
+      if (ranked.length >= 32) {
+        statusEl.textContent = `解放済み（${ranked.length}品記録）`;
+        btn.classList.remove('opacity-70');
+      } else {
+        statusEl.textContent = `あと${32 - ranked.length}品で解放（${ranked.length}/32）`;
+        btn.classList.add('opacity-70');
+      }
     }
 
     function renderRankingView() {
-      const { runCount, top20 } = computeTop20Ranking();
+      const { runCount, allMatches, top30 } = computeTop30Ranking();
       const summaryEl = document.getElementById('ranking-summary');
       const listEl = document.getElementById('ranking-list');
+      const analyticsWrap = document.getElementById('ranking-analytics-wrap');
 
-      if (runCount === 0 || top20.length === 0) {
+      if (runCount === 0 || top30.length === 0) {
         summaryEl.textContent = 'まだ完了したトーナメント履歴がありません';
-        listEl.innerHTML = '<div class="py-8 text-center text-sm t-muted">トーナメントを1回以上完了すると、あなただけの好きな食べ物TOP 20が集計されます。</div>';
+        listEl.innerHTML = '<div class="py-8 text-center text-sm t-muted">トーナメントを1回以上完了すると、あなただけの好きな食べ物TOP 32と累計分析が表示されます。</div>';
+        document.getElementById('ranking-archetypes-wrap').classList.add('hidden');
+        analyticsWrap.classList.add('hidden');
         window._rankingShareText = '';
         return;
       }
 
-      summaryEl.textContent = `完了トーナメント ${runCount}回分の通算データから集計`;
-      listEl.innerHTML = top20.map((item, idx) => {
+      summaryEl.textContent = `${runCount}回完了 / 通算${allMatches.length}試合`;
+      listEl.innerHTML = top30.map((item, idx) => {
         const rank = idx + 1;
         const isTop3 = rank <= 3;
         const rankClass = isTop3 ? 't-accent-bg' : 't-surface border t-border';
-        const scoreStr = Number.isInteger(item.score) ? `${item.score}` : item.score.toFixed(1);
-        return `
-          <div class="flex items-center justify-between gap-3 p-3 rounded-xl border t-border t-sub">
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="w-8 h-8 rounded-lg font-display font-bold text-sm flex items-center justify-center shrink-0 ${rankClass}">${rank}</span>
-              <div class="min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="font-bold text-sm truncate">${item.name}</span>
-                  ${item.champs > 0 ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded t-accent-bg shrink-0">優勝 ${item.champs}回</span>` : ''}
+        const scoreStr = Number.isInteger(item.score) ? `${item.score > 0 ? '+' : ''}${item.score}` : `${item.score > 0 ? '+' : ''}${item.score.toFixed(1)}`;
+        const recentHtml = item.recent.length > 0
+          ? item.recent.map(m => {
+              const badge = m.win
+                ? (m.outcome === 'close' ? 'BEST勝' : m.outcome === 'meh' ? '泥勝' : '勝')
+                : (m.outcome === 'meh' ? '泥敗' : m.outcome === 'close' ? 'BEST敗' : '敗');
+              const cls = m.win ? 't-accent-text font-bold' : 't-muted';
+              return `<div class="flex items-center justify-between text-[11px] py-1 border-b t-border last:border-b-0">
+                <span class="truncate"><span class="${cls} mr-1.5">${badge}</span>vs ${m.opp}</span>
+                <span class="font-display t-muted shrink-0 ml-2">${m.sec ? m.sec + 's' : ''}${m.date ? ' · ' + m.date : ''}</span>
+              </div>`;
+            }).join('')
+          : '<div class="text-[11px] t-muted">対戦ログがありません</div>';
+
+        const sectionDivider = idx === 0
+          ? `<div class="flex items-center gap-2 pt-1 pb-0.5"><span class="text-[10px] font-display font-bold tracking-[0.18em] t-accent-text uppercase">TOP 8 SEED</span><span class="flex-1 h-px" style="background: var(--border);"></span></div>`
+          : idx === 8
+            ? `<div class="flex items-center gap-2 pt-3 pb-0.5"><span class="text-[10px] font-display font-bold tracking-[0.18em] t-muted uppercase">ULTIMATE 24</span><span class="flex-1 h-px" style="background: var(--border);"></span></div>`
+            : '';
+        return `${sectionDivider}
+          <div class="rounded-xl border t-border t-sub overflow-hidden">
+            <button type="button" data-rank-idx="${idx}" class="rank-row-btn w-full flex items-center justify-between gap-3 p-3 text-left hover:opacity-85 transition-opacity">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-8 h-8 rounded-lg font-display font-bold text-sm flex items-center justify-center shrink-0 ${rankClass}">${rank}</span>
+                <div class="min-w-0">
+                  <div class="font-bold text-sm truncate">${item.name}</div>
+                  <div class="text-[11px] t-muted">${item.catName}・${item.wins}勝${item.losses}敗（勝率${item.winRate}%）${item.champs > 0 ? `・優勝${item.champs}回` : ''}</div>
                 </div>
-                <div class="text-[11px] t-muted">${item.catName}・${item.wins}勝${item.losses}敗（勝率${item.winRate}%）</div>
               </div>
-            </div>
-            <div class="text-right shrink-0">
-              <div class="font-display font-bold text-base t-accent-text leading-none">${scoreStr}</div>
-              <div class="text-[9px] font-display t-muted uppercase tracking-wider mt-0.5">pt</div>
+              <div class="text-right shrink-0">
+                <div class="font-display font-bold text-base t-accent-text leading-none">${scoreStr}</div>
+                <div class="text-[9px] font-display t-muted uppercase tracking-wider mt-0.5">pt</div>
+              </div>
+            </button>
+            <div id="rank-detail-${idx}" class="hidden border-t t-border px-3.5 py-3 t-surface space-y-2">
+              <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
+                <div class="p-2 rounded-lg t-sub border t-border">
+                  <div class="t-muted text-[10px]">平均タイム</div>
+                  <div class="font-display font-bold text-sm mt-0.5">${item.avgSec === '-' ? '-' : item.avgSec + 's'}</div>
+                </div>
+                <div class="p-2 rounded-lg t-sub border t-border">
+                  <div class="t-muted text-[10px]">BEST BOUT</div>
+                  <div class="font-display font-bold text-sm mt-0.5">${item.closeWins}勝${item.closeLosses}敗</div>
+                </div>
+                <div class="p-2 rounded-lg t-sub border t-border">
+                  <div class="t-muted text-[10px]">泥仕合</div>
+                  <div class="font-display font-bold text-sm mt-0.5">${item.mehWins}勝${item.mehLosses}敗</div>
+                </div>
+              </div>
+              <div>
+                <div class="text-[10px] font-bold t-muted mb-1">直近の成績</div>
+                ${recentHtml}
+              </div>
             </div>
           </div>
         `;
       }).join('');
 
-      window._rankingShareText = `【FOOD TOURNAMENT 256 好きな食べ物TOP 20】\n` +
-        top20.map((item, i) => `${i + 1}位 ${item.name}（${Number.isInteger(item.score) ? item.score : item.score.toFixed(1)}pt / 勝率${item.winRate}%）`).join('\n');
+      listEl.querySelectorAll('.rank-row-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = btn.dataset.rankIdx;
+          const detail = document.getElementById(`rank-detail-${idx}`);
+          if (detail) detail.classList.toggle('hidden');
+        });
+      });
+
+      window._rankingShareText = `【FOOD TOURNAMENT 256 好きな食べ物TOP 32】\n` +
+        top30.map((item, i) => `${i + 1}位 ${item.name}（${item.score > 0 ? '+' : ''}${Number.isInteger(item.score) ? item.score : item.score.toFixed(1)}pt / 勝率${item.winRate}%）`).join('\n');
+
+      // Render Past Archetypes TOP 3
+      const archWrap = document.getElementById('ranking-archetypes-wrap');
+      const archEl = document.getElementById('ranking-archetypes-top3');
+      const archCounts = {};
+      loadHistory().forEach(entry => {
+        if (!entry.archetypeTitle) return;
+        archCounts[entry.archetypeTitle] = (archCounts[entry.archetypeTitle] || 0) + 1;
+      });
+      const topArchs = Object.entries(archCounts).sort((a, b) => b[1] - a[1]).slice(0, 3);
+      if (topArchs.length > 0) {
+        archWrap.classList.remove('hidden');
+        archEl.innerHTML = topArchs.map(([rawTitle, count], i) => {
+          const m = rawTitle.match(/^\[([A-Z]{2})\]\s*(.+)$/);
+          const code = m ? m[1] : '';
+          const title = m ? m[2] : rawTitle;
+          const archObj = ARCHETYPES.find(a => a.code === code || a.title === title);
+          return `
+            <div class="p-3.5 rounded-xl border t-border t-sub">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="font-display text-xs font-bold ${i === 0 ? 't-accent-text' : 't-muted'}">#${i + 1}</span>
+                ${code ? `<span class="px-2 py-0.5 rounded-full border font-display text-[11px] font-light tracking-wider" style="border-color: var(--accent); color: var(--accent);">${code}</span>` : ''}
+              </div>
+              <div class="font-display font-bold text-xs sm:text-sm leading-tight mb-1">${title}</div>
+              <div class="text-[11px] t-muted">${archObj ? archObj.short + '・' : ''}${count}回</div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        archWrap.classList.add('hidden');
+      }
+
+      // Render cumulative analytics charts
+      analyticsWrap.classList.remove('hidden');
+      const cum = computeAnalytics(allMatches);
+      const cs = getComputedStyle(document.documentElement);
+      const accent = cs.getPropertyValue('--accent').trim();
+      const ink = cs.getPropertyValue('--ink').trim();
+      const muted = cs.getPropertyValue('--muted').trim();
+      const border = cs.getPropertyValue('--border').trim();
+
+      document.getElementById('cum-flavor-dir-bars').innerHTML = cum.flavorRanking.map((fd, i) => `
+        <div>
+          <div class="flex items-center justify-between text-xs mb-1">
+            <span class="font-bold">${i + 1}. ${fd.label}</span>
+            <span class="font-display font-bold t-accent-text">${fd.affinity}%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full overflow-hidden t-sub">
+            <div class="h-full rounded-full" style="width:${fd.affinity}%; background-color:${accent};"></div>
+          </div>
+        </div>
+      `).join('');
+
+      if (cumRadarChartInstance) cumRadarChartInstance.destroy();
+      cumRadarChartInstance = new Chart(document.getElementById('cum-radar-chart').getContext('2d'), {
+        type: 'radar',
+        data: {
+          labels: Object.values(cum.axisLabels),
+          datasets: [{
+            label: '累計嗜好スコア',
+            data: Object.keys(cum.axisLabels).map(k => cum.axes[k]),
+            backgroundColor: accent + '30',
+            borderColor: accent,
+            borderWidth: 2,
+            pointBackgroundColor: accent,
+            pointRadius: 3.5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              min: 0, max: 100,
+              ticks: { display: false, stepSize: 25 },
+              grid: { color: border },
+              angleLines: { color: border },
+              pointLabels: { color: ink, font: { family: "'Noto Sans JP', sans-serif", size: 12, weight: '700' } }
+            }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      if (cumBarChartInstance) cumBarChartInstance.destroy();
+      cumBarChartInstance = new Chart(document.getElementById('cum-bar-chart').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: cum.catRanking.map(c => c.name),
+          datasets: [{
+            label: '累計勝率 (%)',
+            data: cum.catRanking.map(c => c.rate),
+            backgroundColor: cum.catRanking.map((_, i) => i === 0 ? accent : border),
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { min: 0, max: 100, grid: { color: border + '66' }, ticks: { color: muted, callback: v => v + '%' } },
+            y: { grid: { display: false }, ticks: { color: ink, font: { family: "'Noto Sans JP', sans-serif", size: 12, weight: '700' } } }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
     }
 
     // =========================================================
@@ -2297,6 +2703,15 @@
         showToast('保存データを破棄しました');
       });
 
+      const updateMatchCounts = () => {
+        document.querySelectorAll('.mode-matches').forEach(el => {
+          const sz = Number(el.dataset.size);
+          const count = selectedFormat === 'block' ? (8 * (sz / 8 - 1) + 15) : (sz - 1);
+          el.textContent = `${count}試合`;
+        });
+      };
+      updateMatchCounts();
+
       // Format cards
       document.querySelectorAll('.format-card').forEach(card => {
         card.addEventListener('click', () => {
@@ -2304,10 +2719,11 @@
           document.querySelectorAll('.format-card').forEach(c => {
             const active = c.dataset.format === selectedFormat;
             c.className = active
-              ? 'format-card text-left p-4 rounded-xl border-2 t-sub transition-all'
-              : 'format-card text-left p-4 rounded-xl border t-border transition-all';
+              ? 'format-card text-center p-4 rounded-xl border-2 t-sub transition-all'
+              : 'format-card text-center p-4 rounded-xl border t-border transition-all';
             c.style.borderColor = active ? 'var(--accent)' : '';
           });
+          updateMatchCounts();
         });
       });
 
@@ -2338,7 +2754,7 @@
       document.getElementById('start-tournament-btn').addEventListener('click', () => {
         startNewTournament(selectedSize, selectedFormat, timerEnabled, selectedSeeds);
       });
-      document.getElementById('nav-home-btn').addEventListener('click', () => switchView('start'));
+      document.getElementById('nav-home-btn').addEventListener('click', () => { updateUltimateButtonStatus(); switchView('start'); });
 
       document.getElementById('toggle-index-btn').addEventListener('click', () => {
         const wrap = document.getElementById('inline-catalog-wrap');
@@ -2390,15 +2806,20 @@
         renderRankingView();
         switchView('ranking');
       };
+      updateUltimateButtonStatus();
+      document.getElementById('start-ultimate-btn').addEventListener('click', startUltimateTournament);
       document.getElementById('open-ranking-home-btn').addEventListener('click', openRanking);
       document.getElementById('open-ranking-result-btn').addEventListener('click', openRanking);
-      document.getElementById('ranking-back-btn').addEventListener('click', () => switchView('start'));
+      document.getElementById('ranking-back-btn').addEventListener('click', () => {
+        updateUltimateButtonStatus();
+        switchView('start');
+      });
       document.getElementById('copy-ranking-btn').addEventListener('click', async () => {
         const text = window._rankingShareText || '';
         if (!text) { showToast('コピーできるランキングがありません'); return; }
         try {
           await navigator.clipboard.writeText(text);
-          showToast('TOP 20ランキングをコピーしました');
+          showToast('TOP 32ランキングをコピーしました');
         } catch (err) {
           const ta = document.createElement('textarea');
           ta.value = text;
@@ -2406,8 +2827,63 @@
           ta.select();
           document.execCommand('copy');
           document.body.removeChild(ta);
-          showToast('TOP 20ランキングをコピーしました');
+          showToast('TOP 32ランキングをコピーしました');
         }
+      });
+
+      // Today's Meal Gacha Modal
+      let gachaSource = 'all';
+      let gachaTimer = null;
+      const gachaModal = document.getElementById('gacha-modal');
+      const setGachaSrcUI = () => {
+        const allBtn = document.getElementById('gacha-src-all');
+        const topBtn = document.getElementById('gacha-src-top');
+        allBtn.className = gachaSource === 'all'
+          ? 'py-2 rounded-lg text-xs font-bold t-accent-bg'
+          : 'py-2 rounded-lg text-xs font-bold border t-border t-sub';
+        topBtn.className = gachaSource === 'top'
+          ? 'py-2 rounded-lg text-xs font-bold t-accent-bg'
+          : 'py-2 rounded-lg text-xs font-bold border t-border t-sub';
+      };
+      document.getElementById('open-gacha-btn').addEventListener('click', () => {
+        gachaModal.classList.remove('hidden');
+        setGachaSrcUI();
+      });
+      document.getElementById('close-gacha-btn').addEventListener('click', () => {
+        clearInterval(gachaTimer);
+        gachaModal.classList.add('hidden');
+      });
+      document.getElementById('gacha-src-all').addEventListener('click', () => { gachaSource = 'all'; setGachaSrcUI(); });
+      document.getElementById('gacha-src-top').addEventListener('click', () => { gachaSource = 'top'; setGachaSrcUI(); });
+      document.getElementById('gacha-spin-btn').addEventListener('click', () => {
+        let pool = FOODS;
+        if (gachaSource === 'top') {
+          const { top30 } = computeTop30Ranking();
+          if (top30.length === 0) {
+            showToast('履歴がないため全256品から抽選します');
+          } else {
+            pool = top30.map(r => FOODS.find(f => f.id === r.id)).filter(Boolean);
+          }
+        }
+        clearInterval(gachaTimer);
+        const catEl = document.getElementById('gacha-cat');
+        const nameEl = document.getElementById('gacha-name');
+        const descEl = document.getElementById('gacha-desc');
+        let ticks = 0;
+        gachaTimer = setInterval(() => {
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          catEl.textContent = 'SELECTING...';
+          nameEl.textContent = pick.name;
+          descEl.textContent = '';
+          ticks++;
+          if (ticks >= 12) {
+            clearInterval(gachaTimer);
+            const finalPick = pool[Math.floor(Math.random() * pool.length)];
+            catEl.textContent = finalPick.catName;
+            nameEl.textContent = finalPick.name;
+            descEl.textContent = finalPick.desc;
+          }
+        }, 55);
       });
 
       document.getElementById('retry-btn').addEventListener('click', () => {
