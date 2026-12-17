@@ -84,14 +84,23 @@
     .choice-card {
       background-color: var(--surface);
       border-color: var(--border);
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      transition: transform 0.14s ease, border-color 0.9s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .choice-card:hover {
-      border-color: var(--accent);
-      box-shadow: 0 12px 28px -12px rgba(18, 41, 30, 0.18);
+    @media (hover: hover) and (pointer: fine) {
+      .choice-card:hover {
+        border-color: var(--accent);
+        box-shadow: 0 12px 28px -12px rgba(18, 41, 30, 0.18);
+      }
+    }
+    .choice-card.card-selected {
+      border-color: var(--accent) !important;
+      box-shadow: 0 10px 24px -10px rgba(18, 41, 30, 0.22);
+      transition: border-color 0.08s ease, box-shadow 0.08s ease;
     }
     .choice-card:active {
+      border-color: var(--accent);
       transform: scale(0.985);
+      transition: transform 0.06s ease, border-color 0.06s ease, box-shadow 0.06s ease;
     }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
@@ -335,7 +344,7 @@
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-baseline gap-2.5 flex-wrap">
             <span id="round-badge" class="font-display text-xl sm:text-3xl font-bold leading-none">BEST 256</span>
-            <span id="match-counter" class="font-display text-sm sm:text-lg font-bold t-accent-text leading-none">MATCH 1</span>
+            <span id="match-counter" class="font-display text-sm sm:text-lg font-bold t-accent-text leading-tight block">MATCH 1<span class="block text-xs font-medium t-muted">(TOTAL 1/31)</span></span>
           </div>
           <div class="flex items-center gap-2">
             <button id="undo-btn" disabled class="whitespace-nowrap shrink-0 px-3.5 py-2 rounded-lg border t-border t-sub font-display text-xs sm:text-sm font-bold tracking-wider disabled:opacity-30 disabled:cursor-not-allowed">
@@ -752,13 +761,43 @@
 
     const FLAVOR_DIRS = {
       soy_dashi: '醤油・和出汁・旨味系',
-      salt_light: '塩・さっぱり・素材系',
+      salt_light: '塩・柑橘・さっぱり系',
       rich_fat: '濃厚・脂・こってり系',
       sweet_savory: '甘辛・ソース・照り焼き系',
-      cheese_cream: 'チーズ・バター・クリーミー系',
-      spice_hot: 'スパイス・旨辛・ニンニク系',
-      sweet_dessert: '甘味・スイーツ・フルーティー系'
+      cheese_butter: 'チーズ・バター系',
+      creamy_milk: 'クリーミー・ミルク系',
+      garlic_stamina: 'ニンニク・スタミナ系',
+      spice_hot: 'スパイス・辛味・刺激系',
+      choco_baked: 'チョコ・焼き菓子・濃厚甘味系',
+      fruity_fresh: 'フルーティー・爽やか甘味系',
+      wagashi_tea: 'あんこ・和甘味・お茶系'
     };
+
+    function getExpandedFlavorDirs(food) {
+      if (!food) return [];
+      const base = Array.isArray(food.flavorDirs) ? food.flavorDirs : [];
+      const text = `${food.name || ''} ${food.desc || ''} ${(food.tags || []).join(' ')}`;
+      const out = new Set();
+      base.forEach(fd => {
+        if (fd === 'cheese_cream') {
+          if (/チーズ|バター|グラタン|ドリア|ピザ|カルボナーラ|バター|パルメザン|モッツァレラ/.test(text)) out.add('cheese_butter');
+          if (/クリーム|ミルク|アイス|ラテ|生クリーム|ホワイトソース|シチュー|パフェ|ソフト|プリン|ティラミス|カスタード|マヨ|タルタル|ヨーグルト/.test(text)) out.add('creamy_milk');
+          if (!out.has('cheese_butter') && !out.has('creamy_milk')) out.add('cheese_butter');
+        } else if (fd === 'spice_hot') {
+          if (/ニンニク|にんにく|ガーリック|スタミナ|ニラ|二郎|家系|餃子|ペペロン|レバー|もつ|ホルモン/.test(text)) out.add('garlic_stamina');
+          if (/辛|スパイス|カレー|担々|麻婆|チリ|わさび|胡椒|山椒|キムチ|トムヤム|グリーンカレー|タンドリー|スパイシー|刺激|ピリ|七味|ラー油|タバスコ/.test(text)) out.add('spice_hot');
+          if (!out.has('garlic_stamina') && !out.has('spice_hot')) out.add('spice_hot');
+        } else if (fd === 'sweet_dessert') {
+          if (/あんこ|餡|抹茶|きなこ|黒蜜|白玉|餅|もち|団子|羊羹|大福|どら焼き|たい焼き|最中|わらび|ぜんざい|煎餅|せんべい|おかき|栗|芋|和菓子|お茶|緑茶|ほうじ茶|カステラ|あんみつ/.test(text)) out.add('wagashi_tea');
+          if (/いちご|苺|ストロベリー|メロン|マンゴー|ぶどう|桃|もも|りんご|リンゴ|オレンジ|レモン|柚子|ベリー|ブルーベリー|バナナ|フルーツ|果実|シャイン|みかん|スイカ|キウイ|梨|パイン|ジェラート|シャーベット|ゼリー|爽やか/.test(text)) out.add('fruity_fresh');
+          if (/チョコ|ショコラ|ココア|キャラメル|ナッツ|クッキー|ブラウニー|タルト|モンブラン|ケーキ|フィナンシェ|マドレーヌ|ドーナツ|チュロス|ワッフル|パンケーキ|クレープ|シュー|カヌレ|マカロン|エクレア|バームクーヘン|ティラミス|アップルパイ|パイ|焼き菓子|濃厚/.test(text)) out.add('choco_baked');
+          if (!out.has('wagashi_tea') && !out.has('fruity_fresh') && !out.has('choco_baked')) out.add(food.catId === 'snack' ? 'wagashi_tea' : 'choco_baked');
+        } else if (FLAVOR_DIRS[fd]) {
+          out.add(fd);
+        }
+      });
+      return [...out];
+    }
 
     const RAW_FOODS = [
       // 1. 和食・ごはん系 (32)
@@ -1460,7 +1499,7 @@
       if (!pair) return;
 
       const rawElapsed = Math.max(0, Date.now() - matchStartTime);
-      const reactionMs = Math.min(10000, rawElapsed);
+      const reactionMs = Math.min(20000, rawElapsed);
       const actualSide = side === 'random' ? (Math.random() < 0.5 ? 'left' : 'right') : side;
       const winner = actualSide === 'left' ? pair[0] : pair[1];
       const loser = actualSide === 'left' ? pair[1] : pair[0];
@@ -1635,10 +1674,14 @@
       const totalInRound = state.currentMatches.length;
 
       document.getElementById('round-badge').textContent = stageLabel;
-      document.getElementById('match-counter').innerHTML = `MATCH ${matchNumInRound} <span class="text-xs font-medium t-muted">/ ${totalInRound} (TOTAL ${state.completedMatches + 1}/${state.totalMatches})</span>`;
+      document.getElementById('match-counter').innerHTML = `<span class="block">MATCH ${matchNumInRound} <span class="text-xs font-medium t-muted">/ ${totalInRound}</span></span><span class="block text-xs font-medium t-muted">(TOTAL ${state.completedMatches + 1}/${state.totalMatches})</span>`;
       const pct = Math.round((state.completedMatches / state.totalMatches) * 100);
       document.getElementById('progress-bar').style.width = `${pct}%`;
       document.getElementById('undo-btn').disabled = state.history.length === 0;
+      if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
+      document.querySelectorAll('.choice-card').forEach(c => c.classList.remove('card-selected'));
 
       document.getElementById('left-category').textContent = left.catName;
       document.getElementById('left-name').textContent = left.name;
@@ -1704,7 +1747,7 @@
           catStats[h.loser.catId].mehs += 1;
           mehPairs.push(h);
           [h.winner, h.loser].forEach(f => {
-            f.flavorDirs.forEach(fd => { flavorStats[fd].appearances += 1; });
+            getExpandedFlavorDirs(f).forEach(fd => { if (flavorStats[fd]) flavorStats[fd].appearances += 1; });
           });
           return;
         }
@@ -1724,11 +1767,11 @@
           counts[k] += roundWeight;
         });
 
-        h.winner.flavorDirs.forEach(fd => {
+        getExpandedFlavorDirs(h.winner).forEach(fd => {
           flavorStats[fd].appearances += 1;
           flavorStats[fd].wins += 1;
         });
-        h.loser.flavorDirs.forEach(fd => {
+        getExpandedFlavorDirs(h.loser).forEach(fd => {
           flavorStats[fd].appearances += 1;
           if (isClose) flavorStats[fd].wins += 0.6;
         });
@@ -1898,7 +1941,7 @@
       if (topCat === 'snack' && topCatRate >= 55) return byCode('WF');
 
       // 2. Strong flavor / axis spikes
-      if (topFlavor === 'cheese_cream' && axes.rich >= 58) return byCode('CC');
+      if ((topFlavor === 'cheese_butter' || topFlavor === 'creamy_milk') && axes.rich >= 58) return byCode('CC');
       if (axes.spicy >= 45 || topFlavor === 'spice_hot') return byCode('SH');
       if (axes.sweet >= 58 || (topCat === 'sweets' && topCatRate >= 54) || topFlavor === 'sweet_dessert') return byCode('SC');
       if (axes.rich >= 64 && axes.hearty >= 64) return byCode('MA');
@@ -1910,7 +1953,7 @@
       if (topCat === 'washoku' && topCatRate >= 54) return byCode('WM');
       if (topCat === 'western' && topCatRate >= 54) return byCode('WS');
       if (topCat === 'chinese_ethnic' && topCatRate >= 54) return byCode('CE');
-      if (topFlavor === 'garlic_rich' || topFlavor === 'sweet_savory' || axes.hearty >= 60) return byCode('BG');
+      if (topFlavor === 'garlic_stamina' || topFlavor === 'sweet_savory' || axes.hearty >= 60) return byCode('BG');
 
       // 4. Only genuinely balanced profiles get ALL-ROUNDER TYPE; otherwise follow champion's dominant trait
       const vals = [axes.rich, axes.light, axes.sweet, axes.spicy, axes.hearty, axes.special];
@@ -2159,7 +2202,12 @@
               if (!before[k] || !after[k] || before[k].rank === after[k].rank) return null;
               return { id: k, name: after[k].name, preRank: before[k].rank, postRank: after[k].rank, delta: before[k].rank - after[k].rank };
             }).filter(Boolean).sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta) || a.postRank - b.postRank);
-            if (snapshotData.format !== 'ultimate') ultChanges = ultChanges.slice(0, 10);
+            const tierOf = (r) => r <= 8 ? 'SEED' : r <= 24 ? 'ULT' : r <= 32 ? 'TOP32' : 'OUT';
+            if (snapshotData.format === 'ultimate') {
+              ultChanges = ultChanges.filter(c => c.preRank <= 8 || c.postRank <= 8 || tierOf(c.preRank) !== tierOf(c.postRank) || Math.abs(c.delta) >= 3);
+            } else {
+              ultChanges = ultChanges.slice(0, 10);
+            }
           }
         } catch (e) {}
       }
@@ -2177,6 +2225,16 @@
               <div class="flex items-center gap-2 min-w-0">
                 <span class="font-display t-muted shrink-0">#${c.preRank} → <span class="font-bold" style="color: var(--ink);">#${c.postRank}</span></span>
                 <span class="font-bold truncate">${c.name}</span>
+                ${(() => {
+                  const t = (r) => r <= 8 ? 1 : r <= 24 ? 2 : r <= 32 ? 3 : 4;
+                  const tp = t(c.preRank), tn = t(c.postRank);
+                  if (tp === tn) return '';
+                  if (tn === 1) return '<span class="px-1.5 py-0.5 rounded font-display text-[9px] font-bold t-accent-bg shrink-0">SEED IN</span>';
+                  if (tp === 1) return '<span class="px-1.5 py-0.5 rounded font-display text-[9px] font-bold border t-border t-muted shrink-0">SEED OUT</span>';
+                  if (tn === 2 && tp >= 3) return '<span class="px-1.5 py-0.5 rounded font-display text-[9px] font-bold border t-border t-accent-text shrink-0">ULT IN</span>';
+                  if (tp === 2 && tn >= 3) return '<span class="px-1.5 py-0.5 rounded font-display text-[9px] font-bold border t-border t-muted shrink-0">ULT OUT</span>';
+                  return '';
+                })()}
               </div>
               <span class="font-display font-bold shrink-0 ${deltaCls}">${deltaText}</span>
             </div>`;
@@ -2459,7 +2517,12 @@
             })
             .filter(Boolean)
             .sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta) || a.postRank - b.postRank);
-          if (state.format !== 'ultimate') changes = changes.slice(0, 10);
+          const tierOf = (r) => r <= 8 ? 'SEED' : r <= 24 ? 'ULT' : r <= 32 ? 'TOP32' : 'OUT';
+          if (state.format === 'ultimate') {
+            changes = changes.filter(c => c.preRank <= 8 || c.postRank <= 8 || tierOf(c.preRank) !== tierOf(c.postRank) || Math.abs(c.delta) >= 3);
+          } else {
+            changes = changes.slice(0, 10);
+          }
           entry.ultRankChanges = changes;
           state._ultRankChanges = changes;
           localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 20)));
@@ -2484,7 +2547,7 @@
             <div class="flex items-center gap-2 text-[10px] t-muted font-display">
               <span>${item.dateStr}</span>
               <span>•</span>
-              <span>${item.format === 'block' ? 'BLOCK' : item.format === 'ultimate' ? 'ULTIMATE' : 'MIXED'} ${item.size}</span>
+              <span>${item.format === 'block' ? 'BLOCK' : item.format === 'ultimate' ? 'ULTIMATE' : 'NORMAL'} ${item.size}</span>
             </div>
             <div class="font-bold text-sm truncate">${item.champion.name} <span class="text-xs font-normal t-muted">（${item.archetypeTitle}）</span></div>
           </div>
@@ -2649,10 +2712,56 @@
       }
 
       summaryEl.textContent = `${runCount}回完了 / 通算${allMatches.length}試合`;
+      const histForDelta = loadHistory();
+      const prevRankMap = {};
+      if (histForDelta.length >= 2) {
+        const pm = new Map();
+        const getP = (food) => {
+          const k = String(food.id);
+          if (!pm.has(k)) pm.set(k, { id: k, wins: 0, losses: 0, closeWins: 0, score: 0 });
+          return pm.get(k);
+        };
+        histForDelta.slice(1).reverse().forEach(en => {
+          (en.history || []).forEach(h => {
+            const gk = h.giantKilling ? 2 : 1;
+            if (h.winner) {
+              const w = getP(h.winner);
+              w.wins += 1;
+              if (h.outcome === 'close') { w.score += 1.5 * gk; w.closeWins += 1; }
+              else if (h.outcome === 'meh') w.score += 0.5 * gk;
+              else w.score += 1 * gk;
+            }
+            if (h.loser) {
+              const l = getP(h.loser);
+              l.losses += 1;
+              if (h.outcome === 'meh') l.score -= 1.5 * gk;
+              else if (h.outcome === 'close') l.score -= 0.5 * gk;
+              else l.score -= 1 * gk;
+            }
+          });
+        });
+        const pRows = [...pm.values()].map(it => {
+          const tot = it.wins + it.losses;
+          return { ...it, winRate: tot > 0 ? Math.round((it.wins / tot) * 100) : 0, score: Math.round(it.score * 10) / 10 };
+        });
+        pRows.sort((a, b) => b.score - a.score || b.winRate - a.winRate || b.wins - a.wins || b.closeWins - a.closeWins);
+        pRows.forEach((r, i) => { prevRankMap[r.id] = i + 1; });
+      }
+
       listEl.innerHTML = top30.map((item, idx) => {
         const rank = idx + 1;
         const isTop3 = rank <= 3;
         const rankClass = isTop3 ? 't-accent-bg' : 't-surface border t-border';
+        const prevR = prevRankMap[String(item.id)];
+        const deltaHtml = histForDelta.length < 2
+          ? ''
+          : (!prevR
+              ? '<span class="text-[9px] font-display font-bold t-accent-text leading-none mt-1">NEW</span>'
+              : (prevR - rank > 0
+                  ? `<span class="text-[9px] font-display font-bold t-accent-text leading-none mt-1">↑${prevR - rank}</span>`
+                  : (prevR - rank < 0
+                      ? `<span class="text-[9px] font-display font-bold t-danger-text leading-none mt-1">↓${rank - prevR}</span>`
+                      : '<span class="text-[9px] font-display t-muted leading-none mt-1">–</span>')));
         const scoreStr = Number.isInteger(item.score) ? `${item.score > 0 ? '+' : ''}${item.score}` : `${item.score > 0 ? '+' : ''}${item.score.toFixed(1)}`;
         const recentHtml = item.recent.length > 0
           ? item.recent.map(m => {
@@ -2678,7 +2787,10 @@
           <div class="rounded-xl border t-border t-sub overflow-hidden">
             <button type="button" data-rank-idx="${idx}" class="rank-row-btn w-full flex items-center justify-between gap-3 p-3 text-left hover:opacity-85 transition-opacity">
               <div class="flex items-center gap-3 min-w-0">
-                <span class="w-8 h-8 rounded-lg font-display font-bold text-sm flex items-center justify-center shrink-0 ${rankClass}">${rank}</span>
+                <div class="flex flex-col items-center shrink-0">
+                  <span class="w-8 h-8 rounded-lg font-display font-bold text-sm flex items-center justify-center ${rankClass}">${rank}</span>
+                  ${deltaHtml}
+                </div>
                 <div class="min-w-0">
                   <div class="font-bold text-sm truncate">${item.name}</div>
                   <div class="text-[11px] t-muted">${item.catName}・${item.wins}勝${item.losses}敗（勝率${item.winRate}%）${item.champs > 0 ? `・優勝${item.champs}回` : ''}</div>
