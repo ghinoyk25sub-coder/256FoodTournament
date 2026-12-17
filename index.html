@@ -7,7 +7,6 @@
   <meta name="theme-color" content="#111111" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
-
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="FOOD 256" />
@@ -106,6 +105,19 @@
       100% { opacity: 0; transform: scale(1.03); }
     }
     .stage-anim { animation: stageZoom 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes gkBurst {
+      0% { opacity: 0; transform: scale(0.75) rotate(-2deg); }
+      18% { opacity: 1; transform: scale(1.06) rotate(0deg); }
+      30% { opacity: 1; transform: scale(1) rotate(0deg); }
+      82% { opacity: 1; transform: scale(1.02) rotate(0deg); }
+      100% { opacity: 0; transform: scale(1.08) rotate(0deg); }
+    }
+    .gk-anim { animation: gkBurst 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes gkShockwave {
+      0% { opacity: 0.75; transform: scale(0.35); }
+      100% { opacity: 0; transform: scale(2.2); }
+    }
+    .gk-ring { animation: gkShockwave 1.1s ease-out forwards; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -134,6 +146,21 @@
       <div id="overlay-title" class="font-display text-4xl sm:text-6xl font-bold tracking-tight">BEST 128</div>
       <div id="overlay-sub" class="text-sm opacity-75"></div>
       <div class="pt-4 text-[11px] opacity-50 tracking-wider font-display">TAP TO CONTINUE</div>
+    </div>
+  </div>
+
+  <!-- Giant Killing Overlay (ULTIMATE 24) -->
+  <div id="gk-overlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-6 cursor-pointer overflow-hidden" style="background: radial-gradient(circle at center, #2B1206 0%, #0D0D0D 75%); color: #FFFFFF;">
+    <div id="gk-ring" class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full border-2 pointer-events-none" style="border-color: #F97316;"></div>
+    <div id="gk-overlay-inner" class="relative text-center space-y-3 max-w-md">
+      <div class="inline-block px-3 py-1 rounded-full border font-display text-[11px] font-bold tracking-[0.22em]" style="border-color: rgba(249,115,22,0.65); color: #FDBA74;">
+        UPSET • POINT ×2
+      </div>
+      <div class="font-display text-5xl sm:text-6xl font-bold tracking-tight leading-none" style="color: #F97316; text-shadow: 0 0 28px rgba(249,115,22,0.5);">
+        Giant killing!
+      </div>
+      <div id="gk-matchup" class="text-sm sm:text-base font-bold text-white/95 pt-1"></div>
+      <div class="pt-3 text-[11px] text-white/45 tracking-wider font-display">TAP TO CONTINUE</div>
     </div>
   </div>
 
@@ -232,15 +259,9 @@
               <div class="text-[11px] t-muted mt-0.5">約1分</div>
             </button>
           </div>
-          <button id="start-ultimate-btn" type="button" class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-dashed t-border t-sub text-left hover:opacity-85 transition-opacity">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="font-display font-bold text-sm tracking-tight t-accent-text">ULTIMATE 24</span>
-                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded t-accent-bg">TOP 8 SEED</span>
-              </div>
-              <div id="ultimate-status-text" class="text-[11px] t-muted mt-0.5">要32品履歴</div>
-            </div>
-            <span class="font-display text-xs font-bold t-accent-text shrink-0">開始 →</span>
+          <button id="start-ultimate-btn" type="button" class="w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl border t-border t-sub text-left transition-all">
+            <span class="font-display font-bold text-sm tracking-tight t-accent-text">ULTIMATE 24</span>
+            <span class="font-display text-xs font-bold t-accent-text shrink-0">START →</span>
           </button>
         </div>
 
@@ -282,15 +303,12 @@
       </div>
 
       <!-- 16 Archetypes Reference Chart (タイプ早見表) -->
-      <div class="t-surface border rounded-2xl p-5 sm:p-6 space-y-3">
+      <div class="t-surface border rounded-2xl p-5 sm:p-6">
         <div class="flex items-center justify-between gap-2">
           <div>
             <h2 class="text-sm sm:text-base font-bold whitespace-nowrap">全16タイプ早見表</h2>
-                      </div>
+          </div>
           <button id="toggle-archetype-index-btn" class="whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-lg border t-border text-xs font-bold t-accent-text hover:opacity-80">表示</button>
-        </div>
-        <div id="start-archetype-wrap" class="hidden pt-3 border-t t-border">
-          <div id="start-archetype-index" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
         </div>
       </div>
 
@@ -301,10 +319,13 @@
           <button id="toggle-index-btn" class="whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg border t-border text-xs font-bold t-accent-text hover:opacity-80">一覧</button>
         </div>
         <div id="start-category-pills" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
-        <div id="inline-catalog-wrap" class="hidden pt-3 border-t t-border space-y-3">
-          <input id="catalog-search" type="search" placeholder="256品目から検索..." class="w-full px-3.5 py-2.5 rounded-lg border t-border t-surface text-xs focus:outline-none" />
-          <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 max-h-80 overflow-y-auto pr-1"></div>
-        </div>
+      </div>
+
+      <!-- Subtle Add to Home Screen Button -->
+      <div id="install-pwa-wrap" class="pt-1 pb-2 text-center">
+        <button id="install-pwa-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border t-border t-sub text-xs font-bold t-muted hover:opacity-80 transition-opacity">
+          <span>ホーム画面に追加</span>
+        </button>
       </div>
 
     </section>
@@ -602,6 +623,51 @@
       <div class="p-4 border-t t-border flex items-center justify-between t-sub">
         <button id="clear-seeds-btn" class="text-xs font-bold t-danger-text">選択をクリア</button>
         <button id="confirm-seeds-btn" class="px-6 py-2.5 rounded-xl t-accent-bg font-bold text-sm">決定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 16 Archetypes Popup Modal -->
+  <div id="archetype-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="t-surface border rounded-2xl w-full max-w-2xl max-h-[82vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b t-border shrink-0">
+        <h3 class="text-sm sm:text-base font-bold">全16タイプ早見表</h3>
+        <button id="close-archetype-modal-btn" type="button" class="px-3 py-1.5 rounded-lg border t-border text-xs font-bold t-muted hover:opacity-80">閉じる</button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto">
+        <div id="start-archetype-index" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Catalog Popup Modal -->
+  <div id="catalog-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="t-surface border rounded-2xl w-full max-w-2xl max-h-[82vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b t-border shrink-0">
+        <div class="min-w-0">
+          <h3 id="catalog-modal-title" class="text-sm sm:text-base font-bold truncate">収録一覧（全256品目）</h3>
+        </div>
+        <button id="close-catalog-modal-btn" type="button" class="px-3 py-1.5 rounded-lg border t-border text-xs font-bold t-muted hover:opacity-80 shrink-0">閉じる</button>
+      </div>
+      <div class="px-4 sm:px-5 pt-3 pb-2 border-b t-border shrink-0 space-y-2">
+        <input id="catalog-search" type="search" placeholder="256品目から検索..." class="w-full px-3.5 py-2.5 rounded-lg border t-border t-surface text-xs focus:outline-none" />
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto">
+        <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PWA Install Help Modal -->
+  <div id="install-help-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="t-surface border rounded-2xl p-6 w-full max-w-xs space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold">ホーム画面に追加</h3>
+        <button id="close-install-help-btn" type="button" class="text-xs t-muted hover:opacity-80 px-2 py-1">閉じる</button>
+      </div>
+      <div class="space-y-2.5 text-xs t-muted leading-relaxed">
+        <p><span class="font-bold" style="color: var(--ink);">Android（Chrome）</span><br>右上のメニュー「⋮」→「ホーム画面に追加」または「アプリをインストール」</p>
+        <p><span class="font-bold" style="color: var(--ink);">iPhone（Safari）</span><br>画面下の共有ボタン →「ホーム画面に追加」</p>
       </div>
     </div>
   </div>
@@ -999,10 +1065,20 @@
       el._timer = setTimeout(() => el.classList.add('hidden'), 2200);
     }
 
-    function switchView(name) {
+    let lastHomeScrollY = 0;
+    let currentViewName = 'start';
+    function switchView(name, restoreScroll = false) {
+      if (currentViewName === 'start' && name !== 'start') {
+        lastHomeScrollY = window.scrollY || 0;
+      }
       if (name !== 'arena') stopCountdown();
       Object.entries(views).forEach(([k, el]) => el.classList.toggle('hidden', k !== name));
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      currentViewName = name;
+      if (name === 'start' && restoreScroll) {
+        window.scrollTo({ top: lastHomeScrollY, behavior: 'auto' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
     }
 
     // =========================================================
@@ -1135,8 +1211,7 @@
         return `${cat.name} / ${r}`;
       }
       if (state.format === 'ultimate') {
-        if (state.phase === 'ult_playin') return 'ULTIMATE PLAY-IN';
-        if (state.phase === 'ult_qual') return 'ULTIMATE QUALIFIER';
+        if (state.phase === 'ult_playin') return 'ULTIMATE ROUND 1';
         if (state.roundParticipantsCount === 2) return 'ULTIMATE FINAL';
         if (state.roundParticipantsCount === 4) return 'ULTIMATE SEMI-FINAL';
         return `ULTIMATE BEST ${state.roundParticipantsCount}`;
@@ -1167,6 +1242,30 @@
       };
       overlay._onDone = finish;
       overlayTimer = setTimeout(finish, 1200);
+    }
+
+    let gkOverlayTimer = null;
+    function showGiantKillingOverlay(winner, winRank, loser, loseRank, onDone) {
+      stopCountdown();
+      const overlay = document.getElementById('gk-overlay');
+      const inner = document.getElementById('gk-overlay-inner');
+      const ring = document.getElementById('gk-ring');
+      document.getElementById('gk-matchup').textContent = `#${winRank} ${winner.name}  def.  #${loseRank} ${loser.name}`;
+
+      overlay.classList.remove('hidden');
+      inner.classList.remove('gk-anim');
+      ring.classList.remove('gk-ring');
+      void inner.offsetWidth;
+      inner.classList.add('gk-anim');
+      ring.classList.add('gk-ring');
+
+      clearTimeout(gkOverlayTimer);
+      const finish = () => {
+        overlay.classList.add('hidden');
+        if (onDone) onDone();
+      };
+      overlay._onDone = finish;
+      gkOverlayTimer = setTimeout(finish, 1600);
     }
 
     function startNewTournament(size, format, timerOn, seeds) {
@@ -1226,26 +1325,27 @@
 
     function startUltimateTournament() {
       const { ranked } = computeTop30Ranking();
-      if (ranked.length < 32) {
-        showToast(`あと${32 - ranked.length}品分の履歴が貯まると解放されます`);
+      if (ranked.length < 24) {
+        showToast(`あと${24 - ranked.length}品分の履歴が貯まると解放されます`);
         return;
       }
       const byId = (r) => FOODS.find(f => f.id === r.id);
+      const ultRanks = {};
+      ranked.slice(0, 24).forEach((r, idx) => { ultRanks[r.id] = idx + 1; });
       const top8Seeds = ranked.slice(0, 8).map(byId).filter(Boolean);
-      const mid8 = ranked.slice(8, 16).map(byId).filter(Boolean);
-      const playin16 = shuffle(ranked.slice(16, 32).map(byId).filter(Boolean));
+      const challengers16 = shuffle(ranked.slice(8, 24).map(byId).filter(Boolean));
 
       state = {
-        size: 32,
+        size: 24,
         format: 'ultimate',
         timerEnabled,
         phase: 'ult_playin',
         ultTop8: top8Seeds,
-        ultMid8: mid8,
-        totalMatches: 8 + 8 + 15,
+        ultRanks,
+        totalMatches: 8 + 15,
         completedMatches: 0,
         roundParticipantsCount: 16,
-        currentMatches: buildPairs(playin16),
+        currentMatches: buildPairs(challengers16),
         matchIndex: 0,
         nextRoundPool: [],
         history: [],
@@ -1255,7 +1355,7 @@
       saveState();
       renderArena();
       switchView('arena');
-      showRoundTransition('ULTIMATE 24', 'PLAY-IN', '17〜32位によるサバイバル1回戦（8試合）', () => startCountdown());
+      showRoundTransition('ULTIMATE 24', 'ROUND 1', '9〜24位による1回戦（8試合）', () => startCountdown());
     }
 
     function saveState() {
@@ -1268,7 +1368,10 @@
             roundLabel: h.roundLabel,
             outcome: h.outcome,
             isTimeout: h.isTimeout,
-            reactionMs: h.reactionMs
+            reactionMs: h.reactionMs,
+            giantKilling: Boolean(h.giantKilling),
+            winRank: h.winRank || null,
+            loseRank: h.loseRank || null
           };
           // Keep full undo snapshot only for the latest 3 matches to stay well under localStorage 5MB quota
           if (idx >= arr.length - 3 && h.snapshot) {
@@ -1281,8 +1384,8 @@
       } catch (e) {
         // Fallback: strip all undo snapshots and retry so progress is always saved
         try {
-          const minimalHistory = (state.history || []).map(({ winner, loser, roundLabel, outcome, isTimeout, reactionMs }) => ({
-            winner, loser, roundLabel, outcome, isTimeout, reactionMs
+          const minimalHistory = (state.history || []).map(({ winner, loser, roundLabel, outcome, isTimeout, reactionMs, giantKilling, winRank, loseRank }) => ({
+            winner, loser, roundLabel, outcome, isTimeout, reactionMs, giantKilling: Boolean(giantKilling), winRank: winRank || null, loseRank: loseRank || null
           }));
           localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, history: minimalHistory }));
         } catch (e2) {}
@@ -1333,7 +1436,24 @@
         wasTimedOut: isTimedOut
       };
 
-      state.history.push({ winner, loser, roundLabel: stageLabel, outcome, isTimeout, reactionMs, snapshot });
+      const winRank = state.format === 'ultimate' && state.ultRanks ? state.ultRanks[winner.id] : null;
+      const loseRank = state.format === 'ultimate' && state.ultRanks ? state.ultRanks[loser.id] : null;
+      const isGiantKilling = state.format === 'ultimate' &&
+        typeof winRank === 'number' && typeof loseRank === 'number' &&
+        ((loseRank <= 8 && winRank > 8) || (winRank - loseRank >= 5));
+
+      state.history.push({
+        winner, loser, roundLabel: stageLabel, outcome, isTimeout, reactionMs,
+        giantKilling: isGiantKilling, winRank, loseRank, snapshot
+      });
+
+      const runWithGk = (nextFn) => {
+        if (isGiantKilling) {
+          showGiantKillingOverlay(winner, winRank, loser, loseRank, nextFn);
+        } else {
+          nextFn();
+        }
+      };
 
       if (state.phase !== 'block') {
         if (state.roundParticipantsCount === 4) state.semifinalLosers.push(loser);
@@ -1383,23 +1503,8 @@
           }
         }
 
-        // ULTIMATE 24 transitions: Play-In (17-32) -> Qualifier (vs 9-16) -> All-Star Best 16 (vs Top 8 Seeds)
+        // ULTIMATE 24 transition: Round 1 (9-24) -> Best 16 (Top 8 Seeds enter!)
         if (state.format === 'ultimate' && state.phase === 'ult_playin') {
-          state.phase = 'ult_qual';
-          const qualPairs = [];
-          const winners = shuffle(state.nextRoundPool);
-          const mid8 = shuffle(state.ultMid8 || []);
-          for (let i = 0; i < 8; i++) qualPairs.push(mid8[i], winners[i]);
-          state.roundParticipantsCount = 16;
-          state.currentMatches = buildPairs(qualPairs);
-          state.matchIndex = 0;
-          state.nextRoundPool = [];
-          saveState();
-          renderArena();
-          showRoundTransition('ULTIMATE 24', 'QUALIFIER', '9〜16位が登場！勝利した8品がTOP 8シードと激突', () => startCountdown());
-          return;
-        }
-        if (state.format === 'ultimate' && state.phase === 'ult_qual') {
           state.phase = 'allstar';
           const best16Pairs = [];
           const winners = shuffle(state.nextRoundPool);
@@ -1411,7 +1516,7 @@
           state.nextRoundPool = [];
           saveState();
           renderArena();
-          showRoundTransition('MAIN STAGE', 'ULTIMATE BEST 16', 'TOP 8シード参戦！真の頂上決戦が開幕', () => startCountdown());
+          runWithGk(() => showRoundTransition('MAIN STAGE', 'ULTIMATE BEST 16', 'TOP 8シード乱入！頂上決戦が開幕', () => startCountdown()));
           return;
         }
 
@@ -1421,8 +1526,10 @@
           const champion = state.nextRoundPool[0];
           state._lastChampion = champion;
           saveHistoryEntry(champion);
-          renderResult(champion);
-          switchView('result');
+          runWithGk(() => {
+            renderResult(champion);
+            switchView('result');
+          });
           return;
         }
 
@@ -1434,13 +1541,13 @@
         state.nextRoundPool = [];
         saveState();
         renderArena();
-        showRoundTransition('NEXT STAGE', getStageLabel(), `勝ち残った${nextParticipants.length}品目によるステージへ`, () => startCountdown());
+        runWithGk(() => showRoundTransition('NEXT STAGE', getStageLabel(), `勝ち残った${nextParticipants.length}品目によるステージへ`, () => startCountdown()));
         return;
       }
 
       saveState();
       renderArena();
-      startCountdown();
+      runWithGk(() => startCountdown());
     }
 
     function undoLastMatch() {
@@ -1973,7 +2080,7 @@
       const hiddenGems = findHiddenGems(data.champion, data.runnerUp, axes, data.history);
 
       document.getElementById('result-meta-badge').textContent =
-        `${data.format === 'ultimate' ? 'ULTIMATE 24 + TOP 8 SEED' : (data.format === 'block' ? 'BLOCK & CROSSOVER' : 'NORMAL TOURNAMENT')} ${data.size} / CHAMPION`;
+        `${data.format === 'ultimate' ? 'ULTIMATE 24' : (data.format === 'block' ? 'BLOCK & CROSSOVER' : 'NORMAL TOURNAMENT')} ${data.size} / CHAMPION`;
       document.getElementById('result-champ-name').textContent = data.champion.name;
       document.getElementById('result-champ-desc').textContent = `${data.champion.catName} — ${data.champion.desc}`;
       document.getElementById('result-archetype-code').textContent = archetype.code;
@@ -2099,7 +2206,7 @@
       radarChartInstance = new Chart(document.getElementById('radar-chart').getContext('2d'), {
         type: 'radar',
         data: {
-          labels: Object.values(axisLabels),
+          labels: Object.values(axisLabels).map(l => l.includes('・') ? l.split('・') : l === 'ガッツリ満足感' ? ['ガッツリ', '満足感'] : l),
           datasets: [{
             label: 'あなたの傾向',
             data: Object.keys(axisLabels).map(k => axes[k]),
@@ -2113,6 +2220,7 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          layout: { padding: { top: 4, bottom: 4, left: 10, right: 10 } },
           scales: {
             r: {
               min: 0,
@@ -2120,7 +2228,7 @@
               ticks: { stepSize: 25, backdropColor: 'transparent', color: mutedCol, font: { size: 10 } },
               grid: { color: 'rgba(128,128,128,0.2)' },
               angleLines: { color: 'rgba(128,128,128,0.2)' },
-              pointLabels: { font: { size: 11, weight: 'bold' }, color: inkCol }
+              pointLabels: { padding: 8, font: { size: 11, weight: 'bold' }, color: inkCol }
             }
           },
           plugins: { legend: { display: false } }
@@ -2169,8 +2277,9 @@
         const analytics = computeAnalytics(state.history);
         const archetype = determineArchetype(analytics.axes, champion, analytics.catRanking, analytics.flavorRanking);
         // Strip heavy undo snapshots before saving history
-        const cleanHistory = state.history.map(({ winner, loser, roundLabel, outcome, isTimeout, reactionMs }) => ({
-          winner, loser, roundLabel, outcome, isTimeout, reactionMs
+        const cleanHistory = state.history.map(({ winner, loser, roundLabel, outcome, isTimeout, reactionMs, giantKilling, winRank, loseRank }) => ({
+          winner, loser, roundLabel, outcome, isTimeout, reactionMs,
+          giantKilling: Boolean(giantKilling), winRank: winRank || null, loseRank: loseRank || null
         }));
         const entry = {
           id: Date.now(),
@@ -2205,7 +2314,7 @@
             <div class="flex items-center gap-2 text-[10px] t-muted font-display">
               <span>${item.dateStr}</span>
               <span>•</span>
-              <span>${item.format === 'block' ? 'BLOCK' : 'MIXED'} ${item.size}</span>
+              <span>${item.format === 'block' ? 'BLOCK' : item.format === 'ultimate' ? 'ULTIMATE' : 'MIXED'} ${item.size}</span>
             </div>
             <div class="font-bold text-sm truncate">${item.champion.name} <span class="text-xs font-normal t-muted">（${item.archetypeTitle}）</span></div>
           </div>
@@ -2275,17 +2384,19 @@
           allMatches.push(h);
           const ms = typeof h.reactionMs === 'number' ? h.reactionMs : null;
 
+          const gkMult = h.giantKilling ? 2 : 1;
+
           if (h.winner) {
             const w = getOrCreate(h.winner);
             w.wins += 1;
             if (h.outcome === 'close') {
-              w.score += 1.5;
+              w.score += 1.5 * gkMult;
               w.closeWins += 1;
             } else if (h.outcome === 'meh') {
-              w.score += 0.5;
+              w.score += 0.5 * gkMult;
               w.mehWins += 1;
             } else {
-              w.score += 1;
+              w.score += 1 * gkMult;
             }
             if (ms !== null) { w.reactionSum += ms; w.reactionCount += 1; }
             w.recentMatches.push({
@@ -2293,6 +2404,7 @@
               opp: h.loser ? h.loser.name : '-',
               win: true,
               outcome: h.outcome || 'normal',
+              giantKilling: Boolean(h.giantKilling),
               sec: ms !== null ? (ms / 1000).toFixed(2) : null
             });
           }
@@ -2301,13 +2413,13 @@
             const l = getOrCreate(h.loser);
             l.losses += 1;
             if (h.outcome === 'meh') {
-              l.score -= 1.5;
+              l.score -= 1.5 * gkMult;
               l.mehLosses += 1;
             } else if (h.outcome === 'close') {
-              l.score -= 1;
+              l.score -= 1 * gkMult;
               l.closeLosses += 1;
             } else {
-              l.score -= 1;
+              l.score -= 1 * gkMult;
             }
             if (ms !== null) { l.reactionSum += ms; l.reactionCount += 1; }
             l.recentMatches.push({
@@ -2315,6 +2427,7 @@
               opp: h.winner ? h.winner.name : '-',
               win: false,
               outcome: h.outcome || 'normal',
+              giantKilling: Boolean(h.giantKilling),
               sec: ms !== null ? (ms / 1000).toFixed(2) : null
             });
           }
@@ -2342,16 +2455,11 @@
 
     function updateUltimateButtonStatus() {
       const { ranked } = computeTop30Ranking();
-      const statusEl = document.getElementById('ultimate-status-text');
       const btn = document.getElementById('start-ultimate-btn');
-      if (!statusEl || !btn) return;
-      if (ranked.length >= 32) {
-        statusEl.textContent = `解放済み（${ranked.length}品記録）`;
-        btn.classList.remove('opacity-70');
-      } else {
-        statusEl.textContent = `あと${32 - ranked.length}品で解放（${ranked.length}/32）`;
-        btn.classList.add('opacity-70');
-      }
+      if (!btn) return;
+      const unlocked = ranked.length >= 24;
+      btn.classList.toggle('opacity-40', !unlocked);
+      btn.classList.toggle('grayscale', !unlocked);
     }
 
     function renderRankingView() {
@@ -2391,8 +2499,10 @@
         const sectionDivider = idx === 0
           ? `<div class="flex items-center gap-2 pt-1 pb-0.5"><span class="text-[10px] font-display font-bold tracking-[0.18em] t-accent-text uppercase">TOP 8 SEED</span><span class="flex-1 h-px" style="background: var(--border);"></span></div>`
           : idx === 8
-            ? `<div class="flex items-center gap-2 pt-3 pb-0.5"><span class="text-[10px] font-display font-bold tracking-[0.18em] t-muted uppercase">ULTIMATE 24</span><span class="flex-1 h-px" style="background: var(--border);"></span></div>`
-            : '';
+            ? `<div class="flex items-center gap-2 pt-3 pb-0.5"><span class="text-[10px] font-display font-bold tracking-[0.18em] t-muted uppercase">ULTIMATE 24 (9–24)</span><span class="flex-1 h-px" style="background: var(--border);"></span></div>`
+            : idx === 24
+              ? `<div class="flex items-center gap-2 pt-3 pb-0.5"><span class="text-[10px] font-display font-bold tracking-[0.18em] t-muted uppercase">TOP 32 (25–32)</span><span class="flex-1 h-px" style="background: var(--border);"></span></div>`
+              : '';
         return `${sectionDivider}
           <div class="rounded-xl border t-border t-sub overflow-hidden">
             <button type="button" data-rank-idx="${idx}" class="rank-row-btn w-full flex items-center justify-between gap-3 p-3 text-left hover:opacity-85 transition-opacity">
@@ -2496,10 +2606,11 @@
       `).join('');
 
       if (cumRadarChartInstance) cumRadarChartInstance.destroy();
+      const wrapRadarLabel = (lbl) => lbl.includes('・') ? lbl.split('・') : lbl === 'ガッツリ満足感' ? ['ガッツリ', '満足感'] : lbl;
       cumRadarChartInstance = new Chart(document.getElementById('cum-radar-chart').getContext('2d'), {
         type: 'radar',
         data: {
-          labels: Object.values(cum.axisLabels),
+          labels: Object.values(cum.axisLabels).map(wrapRadarLabel),
           datasets: [{
             label: '累計嗜好スコア',
             data: Object.keys(cum.axisLabels).map(k => cum.axes[k]),
@@ -2513,13 +2624,18 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          layout: { padding: { top: 4, bottom: 4, left: 10, right: 10 } },
           scales: {
             r: {
               min: 0, max: 100,
               ticks: { display: false, stepSize: 25 },
               grid: { color: border },
               angleLines: { color: border },
-              pointLabels: { color: ink, font: { family: "'Noto Sans JP', sans-serif", size: 12, weight: '700' } }
+              pointLabels: {
+                color: ink,
+                padding: 8,
+                font: { family: "'Noto Sans JP', sans-serif", size: 11, weight: '700' }
+              }
             }
           },
           plugins: { legend: { display: false } }
@@ -2643,19 +2759,21 @@
         `;
       }).join('');
 
+      const archetypeModal = document.getElementById('archetype-modal');
+      const catalogModal = document.getElementById('catalog-modal');
+      const openCatalogModal = (catId = null) => {
+        selectedCatalogCat = catId;
+        updateCategoryPillStyles();
+        const catObj = catId ? CATEGORIES.find(c => c.id === catId) : null;
+        document.getElementById('catalog-modal-title').textContent = catObj ? `${catObj.name}（32品目）` : '収録一覧（全256品目）';
+        document.getElementById('catalog-search').value = '';
+        renderInlineCatalog();
+        catalogModal.classList.remove('hidden');
+      };
+
       document.querySelectorAll('.cat-pill-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          const cid = btn.dataset.catId;
-          const wrap = document.getElementById('inline-catalog-wrap');
-          if (selectedCatalogCat === cid && !wrap.classList.contains('hidden')) {
-            selectedCatalogCat = null;
-            wrap.classList.add('hidden');
-          } else {
-            selectedCatalogCat = cid;
-            wrap.classList.remove('hidden');
-            renderInlineCatalog();
-          }
-          updateCategoryPillStyles();
+          openCatalogModal(btn.dataset.catId);
         });
       });
 
@@ -2672,11 +2790,27 @@
       };
       renderArchetypeIndex();
 
-      document.getElementById('toggle-archetype-index-btn').addEventListener('click', (e) => {
-        const wrap = document.getElementById('start-archetype-wrap');
-        const isHidden = wrap.classList.toggle('hidden');
-        if (!isHidden) renderArchetypeIndex();
-        e.currentTarget.textContent = isHidden ? '表示' : '閉じる';
+      document.getElementById('toggle-archetype-index-btn').addEventListener('click', () => {
+        renderArchetypeIndex();
+        archetypeModal.classList.remove('hidden');
+      });
+      document.getElementById('close-archetype-modal-btn').addEventListener('click', () => {
+        archetypeModal.classList.add('hidden');
+      });
+      archetypeModal.addEventListener('click', (e) => {
+        if (e.target === archetypeModal) archetypeModal.classList.add('hidden');
+      });
+      document.getElementById('close-catalog-modal-btn').addEventListener('click', () => {
+        catalogModal.classList.add('hidden');
+        selectedCatalogCat = null;
+        updateCategoryPillStyles();
+      });
+      catalogModal.addEventListener('click', (e) => {
+        if (e.target === catalogModal) {
+          catalogModal.classList.add('hidden');
+          selectedCatalogCat = null;
+          updateCategoryPillStyles();
+        }
       });
 
       try { renderHistoryList(); } catch (e) {}
@@ -2757,23 +2891,18 @@
       document.getElementById('nav-home-btn').addEventListener('click', () => { updateUltimateButtonStatus(); switchView('start'); });
 
       document.getElementById('toggle-index-btn').addEventListener('click', () => {
-        const wrap = document.getElementById('inline-catalog-wrap');
-        if (!wrap.classList.contains('hidden') && selectedCatalogCat !== null) {
-          selectedCatalogCat = null;
-          updateCategoryPillStyles();
-          renderInlineCatalog();
-          return;
-        }
-        selectedCatalogCat = null;
-        updateCategoryPillStyles();
-        wrap.classList.toggle('hidden');
-        if (!wrap.classList.contains('hidden')) renderInlineCatalog();
+        openCatalogModal(null);
       });
       document.getElementById('catalog-search').addEventListener('input', renderInlineCatalog);
 
       document.getElementById('round-overlay').addEventListener('click', () => {
         clearTimeout(overlayTimer);
         const ol = document.getElementById('round-overlay');
+        if (ol._onDone) ol._onDone();
+      });
+      document.getElementById('gk-overlay').addEventListener('click', () => {
+        clearTimeout(gkOverlayTimer);
+        const ol = document.getElementById('gk-overlay');
         if (ol._onDone) ol._onDone();
       });
 
@@ -2798,6 +2927,7 @@
       document.addEventListener('keydown', (e) => {
         if (views.arena.classList.contains('hidden')) return;
         if (!document.getElementById('round-overlay').classList.contains('hidden')) return;
+        if (!document.getElementById('gk-overlay').classList.contains('hidden')) return;
                 if (e.key === 'ArrowLeft' || e.key === '1') recordChoice('left', 'normal');
         else if (e.key === 'ArrowRight' || e.key === '2') recordChoice('right', 'normal');
       });
@@ -2806,13 +2936,50 @@
         renderRankingView();
         switchView('ranking');
       };
+      // PWA Add to Home Screen
+      let deferredInstallPrompt = null;
+      const installWrap = document.getElementById('install-pwa-wrap');
+      const installBtn = document.getElementById('install-pwa-btn');
+      const installHelpModal = document.getElementById('install-help-modal');
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone && installWrap) installWrap.classList.add('hidden');
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+      });
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        if (installWrap) installWrap.classList.add('hidden');
+      });
+      if (installBtn) {
+        installBtn.addEventListener('click', async () => {
+          if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            if (choice && choice.outcome === 'accepted') {
+              if (installWrap) installWrap.classList.add('hidden');
+              showToast('ホーム画面に追加しました');
+            }
+          } else if (installHelpModal) {
+            installHelpModal.classList.remove('hidden');
+          }
+        });
+      }
+      document.getElementById('close-install-help-btn').addEventListener('click', () => {
+        installHelpModal.classList.add('hidden');
+      });
+      installHelpModal.addEventListener('click', (e) => {
+        if (e.target === installHelpModal) installHelpModal.classList.add('hidden');
+      });
+
       updateUltimateButtonStatus();
       document.getElementById('start-ultimate-btn').addEventListener('click', startUltimateTournament);
       document.getElementById('open-ranking-home-btn').addEventListener('click', openRanking);
       document.getElementById('open-ranking-result-btn').addEventListener('click', openRanking);
       document.getElementById('ranking-back-btn').addEventListener('click', () => {
         updateUltimateButtonStatus();
-        switchView('start');
+        switchView('start', true);
       });
       document.getElementById('copy-ranking-btn').addEventListener('click', async () => {
         const text = window._rankingShareText || '';
