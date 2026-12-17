@@ -1,4 +1,4 @@
-const CACHE_NAME = 'food-tournament-256-v18';
+const CACHE_NAME = 'food-tournament-256-v19';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {

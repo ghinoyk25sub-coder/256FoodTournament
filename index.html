@@ -373,8 +373,8 @@
               <p id="left-desc" class="text-xs sm:text-sm t-muted leading-snug line-clamp-2"></p>
             </div>
           </button>
-          <div class="relative shrink-0 h-[58px] px-4 pb-3 sm:px-6 sm:pb-4 flex items-center">
-            <div id="left-tags" class="self-start -mt-2 w-full flex flex-wrap gap-1 overflow-hidden max-h-6 cursor-pointer" onclick="document.getElementById('choice-left').click()"></div>
+          <div class="relative shrink-0 h-[58px] px-4 pb-3 sm:px-6 sm:pb-4 flex items-center cursor-pointer" onclick="if(!event.target.closest('button')) document.getElementById('choice-left').click()">
+            <div id="left-tags" class="self-start -mt-2 w-full flex flex-wrap gap-1 overflow-hidden max-h-6 pointer-events-none"></div>
             <div id="left-reason-btns" class="hidden w-full flex justify-between items-center gap-2">
               <button id="meh-left-btn" class="w-[38%] md:w-auto min-h-[40px] px-3 sm:px-4 py-2 rounded-full border t-border t-surface text-[11px] sm:text-xs font-bold t-muted hover:opacity-80 shadow-sm transition-opacity whitespace-nowrap">
                 消去法で選ぶ
@@ -409,8 +409,8 @@
               <p id="right-desc" class="text-xs sm:text-sm t-muted leading-snug line-clamp-2"></p>
             </div>
           </button>
-          <div class="relative shrink-0 h-[58px] px-4 pb-3 sm:px-6 sm:pb-4 flex items-center">
-            <div id="right-tags" class="w-full flex flex-wrap gap-1 overflow-hidden max-h-6 cursor-pointer" onclick="document.getElementById('choice-right').click()"></div>
+          <div class="relative shrink-0 h-[58px] px-4 pb-3 sm:px-6 sm:pb-4 flex items-center cursor-pointer" onclick="if(!event.target.closest('button')) document.getElementById('choice-right').click()">
+            <div id="right-tags" class="w-full flex flex-wrap gap-1 overflow-hidden max-h-6 pointer-events-none"></div>
             <div id="right-reason-btns" class="hidden w-full flex justify-between items-center gap-2">
               <button id="meh-right-btn" class="w-[38%] md:w-auto min-h-[40px] px-3 sm:px-4 py-2 rounded-full border t-border t-surface text-[11px] sm:text-xs font-bold t-muted hover:opacity-80 shadow-sm transition-opacity whitespace-nowrap">
                 消去法で選ぶ
