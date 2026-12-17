@@ -275,14 +275,7 @@
               ON
             </button>
           </div>
-          <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border t-border t-sub">
-            <div>
-              <div class="text-xs sm:text-sm font-bold">推しシード枠（最大4品）</div>
-                          </div>
-            <button id="open-seed-modal-btn" class="px-4 py-2 rounded-lg border t-border t-surface font-bold text-xs sm:text-sm hover:opacity-80 transition-opacity">
-              選ぶ (<span id="seed-count">0</span>/4)
-            </button>
-          </div>
+
         </div>
         <div id="selected-seeds-preview" class="flex flex-wrap gap-1.5 empty:hidden"></div>
 
@@ -321,10 +314,15 @@
         <div id="start-category-pills" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
       </div>
 
-      <!-- Subtle Add to Home Screen Button -->
-      <div id="install-pwa-wrap" class="pt-1 pb-2 text-center">
-        <button id="install-pwa-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border t-border t-sub text-xs font-bold t-muted hover:opacity-80 transition-opacity">
-          <span>ホーム画面に追加</span>
+      <!-- Subtle Bottom Utility Row -->
+      <div class="pt-1 pb-2 flex flex-wrap items-center justify-center gap-2.5">
+        <div id="install-pwa-wrap">
+          <button id="install-pwa-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border t-border t-sub text-xs font-bold t-muted hover:opacity-80 transition-opacity">
+            <span>ホーム画面に追加</span>
+          </button>
+        </div>
+        <button id="open-seed-modal-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border t-border t-sub text-xs font-bold t-muted hover:opacity-80 transition-opacity">
+          <span>推しシード (<span id="seed-count">0</span>/4)</span>
         </button>
       </div>
 
@@ -536,6 +534,15 @@
           <h3 class="text-sm font-bold mb-3">優勝までの軌跡</h3>
           <div id="result-path" class="flex flex-wrap gap-1.5"></div>
         </div>
+      </div>
+
+      <!-- ULTIMATE 24 Rank Changes Card -->
+      <div id="result-ult-changes-wrap" class="hidden t-surface border rounded-2xl p-5 sm:p-6 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 id="result-ult-changes-title" class="text-sm font-bold">ULTIMATE 24 順位変動</h3>
+          <span class="text-[10px] font-display font-bold tracking-wider t-muted">RANK SHIFT</span>
+        </div>
+        <div id="result-ult-changes-list" class="space-y-1.5"></div>
       </div>
 
       <!-- Actions -->
@@ -1103,6 +1110,7 @@
       if (name !== 'arena') stopCountdown();
       Object.entries(views).forEach(([k, el]) => el.classList.toggle('hidden', k !== name));
       currentViewName = name;
+      if (name === 'start' && typeof updateUltimateButtonStatus === 'function') updateUltimateButtonStatus();
       if (name === 'start' && restoreScroll) {
         window.scrollTo({ top: lastHomeScrollY, behavior: 'auto' });
       } else {
@@ -1431,8 +1439,12 @@
 
     function loadSavedState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        let raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return null;
+        if (raw.includes('ポテトスティック')) {
+          raw = raw.replaceAll('ポテトスティック', 'じゃがりこ');
+          try { localStorage.setItem(STORAGE_KEY, raw); } catch (e) {}
+        }
         const parsed = JSON.parse(raw);
         if (parsed && parsed.currentMatches && parsed.completedMatches < parsed.totalMatches) return parsed;
       } catch (e) {}
@@ -2093,6 +2105,86 @@
     }
 
     function renderResult(champion, skipConfetti = false, snapshotData = null) {
+      const ultWrap = document.getElementById('result-ult-changes-wrap');
+      const ultListEl = document.getElementById('result-ult-changes-list');
+      let ultChanges = snapshotData ? (snapshotData.ultRankChanges || []) : (state && state._ultRankChanges ? state._ultRankChanges : []);
+      if (ultChanges.length === 0 && snapshotData) {
+        try {
+          const fullHist = loadHistory();
+          const idx = fullHist.findIndex(x => x.id === snapshotData.id);
+          if (idx >= 0) {
+            const calcRanksFrom = (entries) => {
+              const map = new Map();
+              const getOr = (food) => {
+                const k = String(food.id);
+                if (!map.has(k)) map.set(k, { id: food.id, name: food.name, wins: 0, closeWins: 0, score: 0, losses: 0 });
+                return map.get(k);
+              };
+              entries.forEach(en => {
+                (en.history || []).forEach(h => {
+                  const gk = h.giantKilling ? 2 : 1;
+                  if (h.winner) {
+                    const w = getOr(h.winner);
+                    w.wins += 1;
+                    if (h.outcome === 'close') { w.score += 1.5 * gk; w.closeWins += 1; }
+                    else if (h.outcome === 'meh') w.score += 0.5 * gk;
+                    else w.score += 1 * gk;
+                  }
+                  if (h.loser) {
+                    const l = getOr(h.loser);
+                    l.losses += 1;
+                    if (h.outcome === 'meh') l.score -= 1.5 * gk;
+                    else if (h.outcome === 'close') l.score -= 0.5 * gk;
+                    else l.score -= 1 * gk;
+                  }
+                });
+              });
+              const rows = [...map.values()].map(it => {
+                const tot = it.wins + it.losses;
+                return { ...it, winRate: tot > 0 ? Math.round((it.wins / tot) * 100) : 0, score: Math.round(it.score * 10) / 10 };
+              });
+              rows.sort((a, b) => b.score - a.score || b.winRate - a.winRate || b.wins - a.wins || b.closeWins - a.closeWins);
+              const rm = {};
+              rows.forEach((r, i) => { rm[String(r.id)] = { rank: i + 1, name: r.name }; });
+              return rm;
+            };
+            const before = calcRanksFrom(fullHist.slice(idx + 1).reverse());
+            const after = calcRanksFrom(fullHist.slice(idx).reverse());
+            const participants = new Set();
+            (snapshotData.history || []).forEach(h => {
+              if (h.winner) participants.add(String(h.winner.id));
+              if (h.loser) participants.add(String(h.loser.id));
+            });
+            ultChanges = [...participants].map(k => {
+              if (!before[k] || !after[k] || before[k].rank === after[k].rank) return null;
+              return { id: k, name: after[k].name, preRank: before[k].rank, postRank: after[k].rank, delta: before[k].rank - after[k].rank };
+            }).filter(Boolean).sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta) || a.postRank - b.postRank);
+            if (snapshotData.format !== 'ultimate') ultChanges = ultChanges.slice(0, 10);
+          }
+        } catch (e) {}
+      }
+      if (ultWrap && ultListEl) {
+        if (ultChanges.length > 0) {
+          const runFmt = snapshotData ? snapshotData.format : (state ? state.format : 'normal');
+          const titleEl = document.getElementById('result-ult-changes-title');
+          if (titleEl) titleEl.textContent = runFmt === 'ultimate' ? 'ULTIMATE 24 順位変動' : '主な順位変動（TOP 10）';
+          ultWrap.classList.remove('hidden');
+          ultListEl.innerHTML = ultChanges.map(c => {
+            const isUp = c.delta > 0;
+            const deltaText = isUp ? `↑${c.delta}` : `↓${Math.abs(c.delta)}`;
+            const deltaCls = isUp ? 't-accent-text' : 't-danger-text';
+            return `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl t-sub border t-border text-xs">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="font-display t-muted shrink-0">#${c.preRank} → <span class="font-bold" style="color: var(--ink);">#${c.postRank}</span></span>
+                <span class="font-bold truncate">${c.name}</span>
+              </div>
+              <span class="font-display font-bold shrink-0 ${deltaCls}">${deltaText}</span>
+            </div>`;
+          }).join('');
+        } else {
+          ultWrap.classList.add('hidden');
+        }
+      }
       if (!skipConfetti) {
         try { confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } }); } catch (e) {}
       }
@@ -2303,7 +2395,12 @@
     // =========================================================
     function loadHistory() {
       try {
-        return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+        let raw = localStorage.getItem(HISTORY_KEY) || '[]';
+        if (raw.includes('ポテトスティック')) {
+          raw = raw.replaceAll('ポテトスティック', 'じゃがりこ');
+          try { localStorage.setItem(HISTORY_KEY, raw); } catch (e) {}
+        }
+        return JSON.parse(raw);
       } catch (e) { return []; }
     }
 
@@ -2331,9 +2428,46 @@
           archetypeTitle: `[${archetype.code}] ${archetype.title}`,
           history: cleanHistory
         };
+        const preRanked = list.length > 0 ? computeTop30Ranking().ranked : [];
+        const preRankMap = {};
+        preRanked.forEach((r, i) => { preRankMap[String(r.id)] = i + 1; });
+        const sourceRanks = (state.format === 'ultimate' && state.ultRanks) ? state.ultRanks : preRankMap;
+
         list.unshift(entry);
         localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 20)));
+
+        if (Object.keys(sourceRanks).length > 0) {
+          const { ranked } = computeTop30Ranking();
+          const postRankMap = {};
+          ranked.forEach((r, i) => { postRankMap[String(r.id)] = i + 1; });
+          const participants = new Set();
+          if (state.format === 'ultimate' && state.ultRanks) {
+            Object.keys(state.ultRanks).forEach(k => participants.add(String(k)));
+          } else {
+            cleanHistory.forEach(h => {
+              if (h.winner) participants.add(String(h.winner.id));
+              if (h.loser) participants.add(String(h.loser.id));
+            });
+          }
+          let changes = [...participants]
+            .map(id => {
+              const preRank = Number(sourceRanks[id]);
+              const postRank = postRankMap[id];
+              const food = FOODS.find(f => String(f.id) === id);
+              if (!preRank || !postRank || !food || preRank === postRank) return null;
+              return { id: food.id, name: food.name, preRank, postRank, delta: preRank - postRank };
+            })
+            .filter(Boolean)
+            .sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta) || a.postRank - b.postRank);
+          if (state.format !== 'ultimate') changes = changes.slice(0, 10);
+          entry.ultRankChanges = changes;
+          state._ultRankChanges = changes;
+          localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 20)));
+        } else {
+          state._ultRankChanges = null;
+        }
         renderHistoryList();
+        if (typeof updateUltimateButtonStatus === 'function') updateUltimateButtonStatus();
       } catch (e) {}
     }
 
@@ -2376,6 +2510,7 @@
           const filtered = loadHistory().filter(x => x.id !== Number(btn.dataset.hid));
           try { localStorage.setItem(HISTORY_KEY, JSON.stringify(filtered)); } catch (e) {}
           renderHistoryList();
+          if (typeof updateUltimateButtonStatus === 'function') updateUltimateButtonStatus();
           showToast('履歴を削除しました');
         });
       });
@@ -2521,13 +2656,13 @@
         const scoreStr = Number.isInteger(item.score) ? `${item.score > 0 ? '+' : ''}${item.score}` : `${item.score > 0 ? '+' : ''}${item.score.toFixed(1)}`;
         const recentHtml = item.recent.length > 0
           ? item.recent.map(m => {
-              const badge = m.win
-                ? (m.outcome === 'close' ? 'BEST勝' : m.outcome === 'meh' ? '泥勝' : '勝')
-                : (m.outcome === 'meh' ? '泥敗' : m.outcome === 'close' ? 'BEST敗' : '敗');
+              const badge = m.win ? '勝' : '敗';
+              const outcomeTag = m.outcome === 'close' ? 'BB' : m.outcome === 'meh' ? '消去法' : '';
+              const metaParts = [m.giantKilling ? 'GK' : '', outcomeTag, m.sec ? m.sec + 's' : '', m.date || ''].filter(Boolean);
               const cls = m.win ? 't-accent-text font-bold' : 't-muted';
-              return `<div class="flex items-center justify-between text-[11px] py-1 border-b t-border last:border-b-0">
+              return `<div class="flex items-center justify-between gap-2 text-[11px] py-1 border-b t-border last:border-b-0">
                 <span class="truncate"><span class="${cls} mr-1.5">${badge}</span>vs ${m.opp}</span>
-                <span class="font-display t-muted shrink-0 ml-2">${m.sec ? m.sec + 's' : ''}${m.date ? ' · ' + m.date : ''}</span>
+                <span class="font-display t-muted shrink-0">${metaParts.join('・')}</span>
               </div>`;
             }).join('')
           : '<div class="text-[11px] t-muted">対戦ログがありません</div>';
