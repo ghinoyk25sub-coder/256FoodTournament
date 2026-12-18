@@ -344,7 +344,7 @@
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-baseline gap-2.5 flex-wrap">
             <span id="round-badge" class="font-display text-xl sm:text-3xl font-bold leading-none">BEST 256</span>
-            <span id="match-counter" class="font-display text-sm sm:text-lg font-bold t-accent-text leading-tight block">MATCH 1<span class="block text-xs font-medium t-muted">(TOTAL 1/31)</span></span>
+            <span id="match-counter" class="font-display text-sm sm:text-lg font-bold t-accent-text leading-tight block min-w-[116px]">MATCH 1<span class="block text-xs font-medium t-muted">(TOTAL 1/31)</span></span>
           </div>
           <div class="flex items-center gap-2">
             <button id="undo-btn" disabled class="whitespace-nowrap shrink-0 px-3.5 py-2 rounded-lg border t-border t-sub font-display text-xs sm:text-sm font-bold tracking-wider disabled:opacity-30 disabled:cursor-not-allowed">
@@ -370,7 +370,7 @@
       <div class="relative grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 items-stretch">
         <!-- Left / Top Card (Uniform Fixed Height) -->
         <div class="choice-card relative border-2 rounded-2xl flex flex-col justify-between overflow-hidden h-[204px] sm:h-[236px]">
-          <button id="choice-left" class="w-full text-left p-5 pb-2 sm:p-6 md:pr-14 flex-1 flex flex-col justify-start overflow-hidden hover:opacity-90 transition-opacity">
+          <button id="choice-left" class="w-full text-left p-5 pb-[62px] sm:p-6 sm:pb-[66px] md:pr-14 h-full flex flex-col justify-start overflow-hidden hover:opacity-90 transition-opacity">
             <div class="min-w-0">
               <div class="flex items-center justify-between gap-2 mb-1.5">
                 <span id="left-category" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded t-sub t-muted"></span>
@@ -380,7 +380,7 @@
               <p id="left-desc" class="text-xs sm:text-sm t-muted leading-snug line-clamp-2"></p>
             </div>
           </button>
-          <div class="relative shrink-0 h-[58px] px-4 pb-3 sm:px-6 sm:pb-4 flex items-center cursor-pointer" onclick="if(!event.target.closest('button')) document.getElementById('choice-left').click()">
+          <div class="absolute bottom-0 left-0 right-0 h-[58px] px-4 pb-3 sm:px-6 sm:pb-4 flex items-center cursor-pointer" onclick="if(!event.target.closest('button')) document.getElementById('choice-left').click()">
             <div id="left-tags" class="self-start -mt-2 w-full flex flex-wrap gap-1 overflow-hidden max-h-6 pointer-events-none"></div>
             <div id="left-reason-btns" class="hidden w-full flex justify-between items-center gap-2">
               <button id="meh-left-btn" class="w-[38%] md:w-auto min-h-[40px] px-3 sm:px-4 py-2 rounded-full border t-border t-surface text-[11px] sm:text-xs font-bold t-muted hover:opacity-80 shadow-sm transition-opacity whitespace-nowrap">
@@ -406,7 +406,7 @@
 
         <!-- Right / Bottom Card (Uniform Fixed Height) -->
         <div class="choice-card relative border-2 rounded-2xl flex flex-col justify-between overflow-hidden h-[204px] sm:h-[236px]">
-          <button id="choice-right" class="w-full text-left p-5 pb-2 pt-7 sm:p-6 md:pl-14 flex-1 flex flex-col justify-start overflow-hidden hover:opacity-90 transition-opacity">
+          <button id="choice-right" class="w-full text-left p-5 pb-[62px] pt-7 sm:p-6 sm:pb-[66px] md:pl-14 h-full flex flex-col justify-start overflow-hidden hover:opacity-90 transition-opacity">
             <div class="min-w-0">
               <div class="flex items-center justify-between gap-2 mb-1.5">
                 <span id="right-category" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded t-sub t-muted"></span>
@@ -416,7 +416,7 @@
               <p id="right-desc" class="text-xs sm:text-sm t-muted leading-snug line-clamp-2"></p>
             </div>
           </button>
-          <div class="relative shrink-0 h-[58px] px-4 pb-3 sm:px-6 sm:pb-4 flex items-center cursor-pointer" onclick="if(!event.target.closest('button')) document.getElementById('choice-right').click()">
+          <div class="absolute bottom-0 left-0 right-0 h-[58px] px-4 pb-3 sm:px-6 sm:pb-4 flex items-center cursor-pointer" onclick="if(!event.target.closest('button')) document.getElementById('choice-right').click()">
             <div id="right-tags" class="w-full flex flex-wrap gap-1 overflow-hidden max-h-6 pointer-events-none"></div>
             <div id="right-reason-btns" class="hidden w-full flex justify-between items-center gap-2">
               <button id="meh-right-btn" class="w-[38%] md:w-auto min-h-[40px] px-3 sm:px-4 py-2 rounded-full border t-border t-surface text-[11px] sm:text-xs font-bold t-muted hover:opacity-80 shadow-sm transition-opacity whitespace-nowrap">
@@ -559,9 +559,10 @@
         <button id="open-ranking-result-btn" class="flex-1 py-4 px-6 rounded-xl border-2 t-border t-surface font-bold text-sm sm:text-base t-accent-text hover:opacity-85 transition-opacity">
           TOP 32ランキングを見る
         </button>
-        <button id="copy-result-btn" class="flex-1 py-4 px-6 rounded-xl t-accent-bg font-bold text-sm sm:text-base transition-colors">
-          診断結果をテキストコピー
+        <button id="save-result-img-btn" type="button" class="flex-1 py-4 px-6 rounded-xl t-accent-bg font-bold text-sm sm:text-base transition-opacity hover:opacity-90">
+          結果を画像保存
         </button>
+
         <button id="retry-btn" class="flex-1 py-4 px-6 rounded-xl border-2 t-border t-surface font-bold text-sm sm:text-base hover:opacity-80 transition-opacity">
           トップへ戻る
         </button>
@@ -1592,7 +1593,7 @@
           state.phase = 'allstar';
           const best16Pairs = [];
           const winners = shuffle(state.nextRoundPool);
-          const seeds = state.ultTop8 || [];
+          const seeds = shuffle([...(state.ultTop8 || [])]);
           for (let i = 0; i < 8; i++) {
             if (Math.random() < 0.5) best16Pairs.push(seeds[i], winners[i]);
             else best16Pairs.push(winners[i], seeds[i]);
@@ -2206,7 +2207,10 @@
             if (snapshotData.format === 'ultimate') {
               ultChanges = ultChanges.filter(c => c.preRank <= 8 || c.postRank <= 8 || tierOf(c.preRank) !== tierOf(c.postRank) || Math.abs(c.delta) >= 3);
             } else {
-              ultChanges = ultChanges.slice(0, 10);
+              ultChanges = ultChanges.filter(c =>
+                ((c.preRank <= 32 || c.postRank <= 32) && Math.abs(c.delta) >= 2) ||
+                tierOf(c.preRank) !== tierOf(c.postRank)
+              );
             }
           }
         } catch (e) {}
@@ -2215,7 +2219,7 @@
         if (ultChanges.length > 0) {
           const runFmt = snapshotData ? snapshotData.format : (state ? state.format : 'normal');
           const titleEl = document.getElementById('result-ult-changes-title');
-          if (titleEl) titleEl.textContent = runFmt === 'ultimate' ? 'ULTIMATE 24 順位変動' : '主な順位変動（TOP 10）';
+          if (titleEl) titleEl.textContent = runFmt === 'ultimate' ? 'ULTIMATE 24 順位変動' : '主な順位変動';
           ultWrap.classList.remove('hidden');
           ultListEl.innerHTML = ultChanges.map(c => {
             const isUp = c.delta > 0;
@@ -2445,6 +2449,18 @@
         }
       });
 
+      window._lastResultPayload = {
+        champion: data.champion,
+        runnerUp: data.runnerUp,
+        semifinalLosers: data.semifinalLosers || [],
+        format: data.format,
+        size: data.size,
+        dateStr: data.dateStr || new Date().toLocaleDateString('ja-JP'),
+        archetype,
+        axes,
+        axisLabels,
+        flavorRanking
+      };
       window._shareText = `【FOOD TOURNAMENT 256 診断結果】\n1位：${data.champion.name}\n2位：${data.runnerUp ? data.runnerUp.name : '-'}\nタイプ：[${archetype.code}] ${archetype.title}\n好きな味の方向性：1位 ${flavorRanking[0]?.label || '-'} / 2位 ${flavorRanking[1]?.label || '-'}`;
     }
 
@@ -2521,7 +2537,11 @@
           if (state.format === 'ultimate') {
             changes = changes.filter(c => c.preRank <= 8 || c.postRank <= 8 || tierOf(c.preRank) !== tierOf(c.postRank) || Math.abs(c.delta) >= 3);
           } else {
-            changes = changes.slice(0, 10);
+            changes = changes.filter(c =>
+              ((c.preRank <= 32 || c.postRank <= 32) && Math.abs(c.delta) >= 2) ||
+              tierOf(c.preRank) !== tierOf(c.postRank)
+            );
+            if (changes.length === 0) changes = changes.slice(0, 10);
           }
           entry.ultRankChanges = changes;
           state._ultRankChanges = changes;
@@ -3370,21 +3390,215 @@
         switchView('start');
       });
 
-      document.getElementById('copy-result-btn').addEventListener('click', async () => {
-        const text = window._shareText || '';
-        try {
-          await navigator.clipboard.writeText(text);
-          showToast('診断結果をコピーしました');
-        } catch (err) {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-          showToast('診断結果をコピーしました');
+      const downloadResultImage = () => {
+        const p = window._lastResultPayload;
+        if (!p) { showToast('保存する結果がありません'); return; }
+        const cs = getComputedStyle(document.documentElement);
+        const bg = cs.getPropertyValue('--bg').trim() || '#FFFBF5';
+        const surface = cs.getPropertyValue('--surface').trim() || '#FFFFFF';
+        const ink = cs.getPropertyValue('--ink').trim() || '#1F2937';
+        const muted = cs.getPropertyValue('--muted').trim() || '#6B7280';
+        const accent = cs.getPropertyValue('--accent').trim() || '#F97316';
+        const border = cs.getPropertyValue('--border').trim() || '#FED7AA';
+
+        const W = 1080, H = 1350;
+        const canvas = document.createElement('canvas');
+        canvas.width = W; canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        const roundRect = (x, y, w, h, r) => {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.arcTo(x + w, y, x + w, y + h, r);
+          ctx.arcTo(x + w, y + h, x, y + h, r);
+          ctx.arcTo(x, y + h, x, y, r);
+          ctx.arcTo(x, y, x + w, y, r);
+          ctx.closePath();
+        };
+
+        // Background
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Header
+        ctx.fillStyle = accent;
+        ctx.font = 'bold 28px "Space Grotesk", "Noto Sans JP", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('FOOD TOURNAMENT 256', W / 2, 86);
+
+        const fmtLabel = p.format === 'block' ? 'BLOCK & CROSSOVER' : p.format === 'ultimate' ? 'ULTIMATE 24' : 'NORMAL TOURNAMENT';
+        ctx.fillStyle = muted;
+        ctx.font = '500 22px "Space Grotesk", "Noto Sans JP", sans-serif';
+        ctx.fillText(`${fmtLabel}  •  ${p.dateStr}`, W / 2, 126);
+
+        // Champion Card
+        roundRect(68, 168, W - 136, 290, 32);
+        ctx.fillStyle = accent;
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.font = 'bold 24px "Space Grotesk", "Noto Sans JP", sans-serif';
+        ctx.fillText('CHAMPION', W / 2, 232);
+
+        ctx.fillStyle = '#FFFFFF';
+        let champFontSize = p.champion.name.length >= 10 ? 58 : p.champion.name.length >= 7 ? 70 : 82;
+        ctx.font = `bold ${champFontSize}px "Noto Sans JP", sans-serif`;
+        ctx.fillText(p.champion.name, W / 2, 336);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        ctx.font = '500 24px "Noto Sans JP", sans-serif';
+        ctx.fillText(`${p.champion.catName || ''}${p.runnerUp ? `   /   2位：${p.runnerUp.name}` : ''}`, W / 2, 390);
+        const b4 = (p.semifinalLosers || []).filter(Boolean).map(x => x.name).join(' / ');
+        if (b4) {
+          ctx.fillStyle = 'rgba(255,255,255,0.82)';
+          ctx.font = '500 21px "Noto Sans JP", sans-serif';
+          ctx.fillText(`BEST 4：${b4}`, W / 2, 430);
         }
-      });
+
+        // Archetype Card
+        roundRect(68, 492, W - 136, 178, 28);
+        ctx.fillStyle = surface;
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = border;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = muted;
+        ctx.font = 'bold 20px "Space Grotesk", sans-serif';
+        ctx.fillText('YOUR GOURMET ARCHETYPE', 112, 544);
+
+        ctx.fillStyle = ink;
+        ctx.font = 'bold 40px "Space Grotesk", "Noto Sans JP", sans-serif';
+        ctx.fillText(p.archetype.title, 112, 598);
+
+        ctx.fillStyle = muted;
+        ctx.font = '500 26px "Noto Sans JP", sans-serif';
+        ctx.fillText(p.archetype.short || '', 112, 642);
+
+        // Code pill top-right
+        roundRect(W - 196, 524, 88, 52, 26);
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = accent;
+        ctx.font = '300 28px "Space Grotesk", sans-serif';
+        ctx.fillText(p.archetype.code, W - 152, 560);
+
+        // Bottom Card: Radar + Top 3 Flavors
+        roundRect(68, 704, W - 136, 530, 28);
+        ctx.fillStyle = surface;
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = border;
+        ctx.stroke();
+
+        // Draw 6-axis radar on left side
+        const cx = 305, cy = 975, R = 148;
+        const keys = Object.keys(p.axisLabels);
+        const vals = keys.map(k => p.axes[k] || 0);
+        const labels = keys.map(k => p.axisLabels[k]);
+
+        // Grid polygons
+        for (let lv = 1; lv <= 4; lv++) {
+          const r = R * (lv / 4);
+          ctx.beginPath();
+          for (let i = 0; i < 6; i++) {
+            const ang = -Math.PI / 2 + (Math.PI * 2 * i) / 6;
+            const px = cx + Math.cos(ang) * r;
+            const py = cy + Math.sin(ang) * r;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.strokeStyle = border;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+        // Spokes
+        for (let i = 0; i < 6; i++) {
+          const ang = -Math.PI / 2 + (Math.PI * 2 * i) / 6;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R);
+          ctx.strokeStyle = border;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+        // Data polygon
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const ang = -Math.PI / 2 + (Math.PI * 2 * i) / 6;
+          const r = R * (Math.max(10, Math.min(100, vals[i])) / 100);
+          const px = cx + Math.cos(ang) * r;
+          const py = cy + Math.sin(ang) * r;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fillStyle = accent + '35';
+        ctx.fill();
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        // Radar labels
+        ctx.fillStyle = ink;
+        ctx.font = 'bold 20px "Noto Sans JP", sans-serif';
+        ctx.textAlign = 'center';
+        for (let i = 0; i < 6; i++) {
+          const ang = -Math.PI / 2 + (Math.PI * 2 * i) / 6;
+          const lx = cx + Math.cos(ang) * (R + 40);
+          const ly = cy + Math.sin(ang) * (R + 36);
+          const lbl = labels[i];
+          const parts = lbl.includes('・') ? lbl.split('・') : (lbl === 'ガッツリ満足感' ? ['ガッツリ', '満足感'] : [lbl]);
+          parts.forEach((pt, pi) => ctx.fillText(pt, lx, ly + (pi - (parts.length - 1) / 2) * 23));
+        }
+
+        // Top 3 flavor directions on right side
+        ctx.textAlign = 'left';
+        ctx.fillStyle = muted;
+        ctx.font = 'bold 20px "Space Grotesk", sans-serif';
+        ctx.fillText('TOP FLAVOR DIRECTIONS', 540, 790);
+
+        (p.flavorRanking || []).slice(0, 4).forEach((f, idx) => {
+          const y = 852 + idx * 92;
+          ctx.fillStyle = ink;
+          ctx.font = 'bold 24px "Noto Sans JP", sans-serif';
+          ctx.fillText(`${idx + 1}. ${f.label}`, 540, y);
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = accent;
+          ctx.font = 'bold 24px "Space Grotesk", sans-serif';
+          ctx.fillText(`${f.affinity}%`, W - 112, y);
+          ctx.textAlign = 'left';
+
+          roundRect(540, y + 14, W - 652, 16, 8);
+          ctx.fillStyle = border;
+          ctx.fill();
+
+          const barW = Math.max(16, (W - 652) * (Math.min(100, Math.max(0, f.affinity)) / 100));
+          roundRect(540, y + 14, barW, 16, 8);
+          ctx.fillStyle = accent;
+          ctx.fill();
+        });
+
+        // Footer
+        ctx.textAlign = 'center';
+        ctx.fillStyle = muted;
+        ctx.font = '500 20px "Space Grotesk", sans-serif';
+        ctx.fillText('MADE WITH FOOD TOURNAMENT 256', W / 2, 1295);
+
+        const dataUrl = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.download = `food-tournament-${p.champion.name}.png`;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('結果画像を保存しました');
+      };
+
+      document.getElementById('save-result-img-btn').addEventListener('click', downloadResultImage);
 
       // Seed modal
       const seedModal = document.getElementById('seed-modal');
